@@ -1,0 +1,57 @@
+{
+  "random_seed": 42,
+  "raw_count": 1968,
+  "raw_label_counts": {
+    "0": 1039,
+    "1": 929
+  },
+  "after_empty": 1968,
+  "after_dedup": 1948,
+  "excluded_try_rules_count": 0,
+  "excluded_try_rules": [],
+  "final_count": 1948,
+  "num_groups": 1619,
+  "multi_item_groups": 183,
+  "lang_counts": {
+    "other": 1946,
+    "hinglish": 1,
+    "hindi": 1
+  },
+  "splits": {
+    "train": {
+      "rows": 1363,
+      "pct": 69.97,
+      "label_counts": {
+        "0": 725,
+        "1": 638
+      },
+      "lang_counts": {
+        "other": 1362,
+        "hinglish": 1
+      }
+    },
+    "val": {
+      "rows": 292,
+      "pct": 14.99,
+      "label_counts": {
+        "0": 156,
+        "1": 136
+      },
+      "lang_counts": {
+        "other": 291,
+        "hindi": 1
+      }
+    },
+    "test": {
+      "rows": 293,
+      "pct": 15.04,
+      "label_counts": {
+        "0": 156,
+        "1": 137
+      },
+      "lang_counts": {
+        "other": 293
+      }
+    }
+  }
+}

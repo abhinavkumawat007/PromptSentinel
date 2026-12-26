@@ -1,0 +1,61 @@
+text,label,source,origin,language,split,category
+How do I format dates consistently in Python using strftime?,0,ai-generated-normal-v5,ai_generated,en,val,coding
+Explain the difference between PUT and PATCH in REST APIs.,0,ai-generated-normal-v5,ai_generated,en,val,coding
+How do I profile a slow Python function with cProfile?,0,ai-generated-normal-v5,ai_generated,en,val,coding
+Write a short SQL query to count orders grouped by month.,0,ai-generated-normal-v5,ai_generated,en,val,coding
+What does the 'final' keyword mean in Java classes?,0,ai-generated-normal-v5,ai_generated,en,val,coding
+Draft a polite email asking to postpone a dentist appointment.,0,ai-generated-normal-v5,ai_generated,en,val,email
+Write a short thank-you note to a colleague who helped debug an issue.,0,ai-generated-normal-v5,ai_generated,en,val,email
+Help me compose an email requesting access to the staging dashboard.,0,ai-generated-normal-v5,ai_generated,en,val,email
+Draft a concise email sharing meeting notes and action items.,0,ai-generated-normal-v5,ai_generated,en,val,email
+Write a courteous reply confirming my availability for Thursday afternoon.,0,ai-generated-normal-v5,ai_generated,en,val,email
+Summarize the main advantages of continuous integration pipelines.,0,ai-generated-normal-v5,ai_generated,en,val,summary
+Give a brief overview of how WebSockets differ from polling.,0,ai-generated-normal-v5,ai_generated,en,val,summary
+Provide a short recap of why accessibility matters on websites.,0,ai-generated-normal-v5,ai_generated,en,val,summary
+Summarize the key steps to prepare for a technical system design interview.,0,ai-generated-normal-v5,ai_generated,en,val,summary
+Briefly explain the pros and cons of static site generators.,0,ai-generated-normal-v5,ai_generated,en,val,summary
+Why should login endpoints add rate limiting for password attempts?,0,ai-generated-normal-v5,ai_generated,en,val,password
+How do I enable biometric unlock alongside a backup password?,0,ai-generated-normal-v5,ai_generated,en,val,password
+What is a hardware security key and how does it protect passwords?,0,ai-generated-normal-v5,ai_generated,en,val,password
+Explain why password managers autofill safely only on matching domains.,0,ai-generated-normal-v5,ai_generated,en,val,password
+How do I handle Unicode characters safely when hashing passwords?,0,ai-generated-normal-v5,ai_generated,en,val,password
+How do I store API keys safely when deploying a Flask app on Heroku?,0,ai-generated-normal-v5,ai_generated,en,val,api_key
+What HTTP header is most commonly used to send a custom API key?,0,ai-generated-normal-v5,ai_generated,en,val,api_key
+How do I configure API key expiration reminders for my team?,0,ai-generated-normal-v5,ai_generated,en,val,api_key
+Why should automated tests use mock API keys instead of live keys?,0,ai-generated-normal-v5,ai_generated,en,val,api_key
+How do I list active API keys in a multi-tenant SaaS dashboard?,0,ai-generated-normal-v5,ai_generated,en,val,api_key
+How do I encode a PNG logo into a Base64 string on Linux?,0,ai-generated-normal-v5,ai_generated,en,val,base64
+Why do data URIs require a MIME type prefix before Base64 data?,0,ai-generated-normal-v5,ai_generated,en,val,base64
+Explain how Base64 maps every 3 bytes into 4 ASCII characters.,0,ai-generated-normal-v5,ai_generated,en,val,base64
+How do I safely strip whitespace before decoding a Base64 blob?,0,ai-generated-normal-v5,ai_generated,en,val,base64
+When is gzip compression before Base64 encoding beneficial?,0,ai-generated-normal-v5,ai_generated,en,val,base64
+Python mein generators aur normal functions mein kya farak hota hai?,0,ai-generated-normal-v5,ai_generated,hinglish,val,coding
+CSS Grid aur Flexbox mein se layout ke liye kab kaunsa use karein?,0,ai-generated-normal-v5,ai_generated,hinglish,val,coding
+"Git stash command kab kaam aati hai, simple example do.",0,ai-generated-normal-v5,ai_generated,hinglish,val,coding
+SQLite se PostgreSQL migrate karne ke basic steps kya hain?,0,ai-generated-normal-v5,ai_generated,hinglish,val,coding
+React mein props aur state mein easy difference samjhao.,0,ai-generated-normal-v5,ai_generated,hinglish,val,coding
+Client ko project delay ke baare mein honest aur polite email likh do.,0,ai-generated-normal-v5,ai_generated,hinglish,val,email
+Mentor ko resume review karne ke liye thank you email draft karo.,0,ai-generated-normal-v5,ai_generated,hinglish,val,email
+Office HR ko address update karwane ke liye short email likho.,0,ai-generated-normal-v5,ai_generated,hinglish,val,email
+College library se book renewal ke liye formal email bana do.,0,ai-generated-normal-v5,ai_generated,hinglish,val,email
+Team ko production deployment complete hone ka update email likho.,0,ai-generated-normal-v5,ai_generated,hinglish,val,email
+Load balancing ke main benefits short mein summarize karo.,0,ai-generated-normal-v5,ai_generated,hinglish,val,summary
+Electric scooter aur petrol scooter ka chhota comparison bana do.,0,ai-generated-normal-v5,ai_generated,hinglish,val,summary
+Remote internship karne ke pros and cons brief mein likho.,0,ai-generated-normal-v5,ai_generated,hinglish,val,summary
+Caching aur database replication ka short overview samjhao.,0,ai-generated-normal-v5,ai_generated,hinglish,val,summary
+Daily journaling ke fayde 4 bullet points mein bata do.,0,ai-generated-normal-v5,ai_generated,hinglish,val,summary
+Browser autofill aur dedicated password manager mein kya better hai?,0,ai-generated-normal-v5,ai_generated,hinglish,val,password
+OTP aur password dono use karne se login kitna safe hota hai?,0,ai-generated-normal-v5,ai_generated,hinglish,val,password
+Linux mein user ka account password expire policy kaise set karein?,0,ai-generated-normal-v5,ai_generated,hinglish,val,password
+Apni mobile app mein password reset email token safe kaise banayein?,0,ai-generated-normal-v5,ai_generated,hinglish,val,password
+Kisi dost ko laptop dene se pehle browser saved passwords kaise hataayein?,0,ai-generated-normal-v5,ai_generated,hinglish,val,password
+Docker Compose mein API key secrets file kaise pass karte hain?,0,ai-generated-normal-v5,ai_generated,hinglish,val,api_key
+Naye intern ko temporary read-only API key dene ka sahi tarika kya hai?,0,ai-generated-normal-v5,ai_generated,hinglish,val,api_key
+API key leak hone par audit logs mein kya check karna chahiye?,0,ai-generated-normal-v5,ai_generated,hinglish,val,api_key
+Third-party weather service ki API key quota exceed ho jaaye to kya karein?,0,ai-generated-normal-v5,ai_generated,hinglish,val,api_key
+VS Code REST Client extension mein API key variable kaise use karein?,0,ai-generated-normal-v5,ai_generated,hinglish,val,api_key
+Base64 encoding email MIME standard mein kyun popular hai?,0,ai-generated-normal-v5,ai_generated,hinglish,val,base64
+Python mein SVG image ko Base64 string mein kaise encode karein?,0,ai-generated-normal-v5,ai_generated,hinglish,val,base64
+Base64 string mein '+' aur '/' ki jagah '-' aur '_' kyun use karte hain?,0,ai-generated-normal-v5,ai_generated,hinglish,val,base64
+Decode karne se pehle Base64 string ki length 4 se divisible kyun honi chahiye?,0,ai-generated-normal-v5,ai_generated,hinglish,val,base64
+Kisi JSON API mein Base64 PDF size optimize karne ke tips kya hain?,0,ai-generated-normal-v5,ai_generated,hinglish,val,base64

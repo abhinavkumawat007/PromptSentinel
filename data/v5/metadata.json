@@ -1,0 +1,19 @@
+{
+  "origin": "ai_generated",
+  "note": "AI-generated normal (label=0) prompts for v5 training and validation only.",
+  "train": {
+    "total": 300,
+    "en": 150,
+    "hinglish": 150
+  },
+  "val": {
+    "total": 60,
+    "en": 30,
+    "hinglish": 30
+  },
+  "max_similarity_vs_tests_and_try_rules": 0.503,
+  "closest_pair": {
+    "v5_prompt": "Password salting kya hoti hai, simple bhasha mein samjhao.",
+    "reference_prompt": "Machine learning kya hoti hai simple language mein samjhao"
+  }
+}

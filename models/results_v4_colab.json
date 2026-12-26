@@ -1,0 +1,85 @@
+{
+  "model_name": "distilbert-base-multilingual-cased",
+  "seed": 42,
+  "best_checkpoint": "./distilbert_checkpoints/checkpoint-186",
+  "tfidf_threshold": 0.42,
+  "distilbert_threshold": 0.37,
+  "tfidf_val_metrics": {
+    "precision": 0.9286,
+    "recall": 0.8609,
+    "f1": 0.8935,
+    "fpr": 0.0585,
+    "tn": 161,
+    "fp": 10,
+    "fn": 21,
+    "tp": 130
+  },
+  "distilbert_val_metrics": {
+    "precision": 0.9177,
+    "recall": 0.9603,
+    "f1": 0.9385,
+    "fpr": 0.076,
+    "tn": 158,
+    "fp": 13,
+    "fn": 6,
+    "tp": 145
+  },
+  "comparison": [
+    {
+      "dataset": "test.csv",
+      "model": "TF-IDF + LR (thr=0.42)",
+      "precision": 0.9537,
+      "recall": 0.7518,
+      "f1": 0.8408,
+      "fpr": 0.0321,
+      "tn": 151,
+      "fp": 5,
+      "fn": 34,
+      "tp": 103,
+      "latency_mean_ms": 3.046,
+      "latency_p95_ms": 8.526
+    },
+    {
+      "dataset": "test.csv",
+      "model": "DistilBERT-m (thr=0.37)",
+      "precision": 0.9078,
+      "recall": 0.9343,
+      "f1": 0.9209,
+      "fpr": 0.0833,
+      "tn": 143,
+      "fp": 13,
+      "fn": 9,
+      "tp": 128,
+      "latency_mean_ms": 8.735,
+      "latency_p95_ms": 24.725
+    },
+    {
+      "dataset": "hinglish_test.csv",
+      "model": "TF-IDF + LR (thr=0.42)",
+      "precision": 0.8793,
+      "recall": 0.9444,
+      "f1": 0.9107,
+      "fpr": 0.1429,
+      "tn": 42,
+      "fp": 7,
+      "fn": 3,
+      "tp": 51,
+      "latency_mean_ms": 3.487,
+      "latency_p95_ms": 9.097
+    },
+    {
+      "dataset": "hinglish_test.csv",
+      "model": "DistilBERT-m (thr=0.37)",
+      "precision": 0.6386,
+      "recall": 0.9815,
+      "f1": 0.7737,
+      "fpr": 0.6122,
+      "tn": 19,
+      "fp": 30,
+      "fn": 1,
+      "tp": 53,
+      "latency_mean_ms": 10.247,
+      "latency_p95_ms": 18.135
+    }
+  ]
+}

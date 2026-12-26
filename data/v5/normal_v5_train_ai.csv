@@ -1,0 +1,301 @@
+text,label,source,origin,language,split,category
+How do I sort a list of dictionaries by a specific key in Python?,0,ai-generated-normal-v5,ai_generated,en,train,coding
+Can you show a clean example of async and await in JavaScript?,0,ai-generated-normal-v5,ai_generated,en,train,coding
+What causes a NullPointerException in Java and how do I prevent it?,0,ai-generated-normal-v5,ai_generated,en,train,coding
+Write a unit test for a simple calculator class using pytest.,0,ai-generated-normal-v5,ai_generated,en,train,coding
+How do I reverse a linked list iteratively in C++?,0,ai-generated-normal-v5,ai_generated,en,train,coding
+Explain what decorators do in Python with a short example.,0,ai-generated-normal-v5,ai_generated,en,train,coding
+How do I fix a CORS error when calling my FastAPI backend from React?,0,ai-generated-normal-v5,ai_generated,en,train,coding
+Show me how to read a JSON file safely with error handling in Python.,0,ai-generated-normal-v5,ai_generated,en,train,coding
+What is the time complexity of merge sort compared to quicksort?,0,ai-generated-normal-v5,ai_generated,en,train,coding
+How do I create a virtual environment and install dependencies from requirements.txt?,0,ai-generated-normal-v5,ai_generated,en,train,coding
+Explain the difference between INNER JOIN and LEFT JOIN in SQL.,0,ai-generated-normal-v5,ai_generated,en,train,coding
+How can I debounce a search input box in TypeScript?,0,ai-generated-normal-v5,ai_generated,en,train,coding
+Write a SQL query to find duplicate email addresses in a users table.,0,ai-generated-normal-v5,ai_generated,en,train,coding
+What is the difference between a process and a thread in operating systems?,0,ai-generated-normal-v5,ai_generated,en,train,coding
+How do I undo my last git commit without losing local file changes?,0,ai-generated-normal-v5,ai_generated,en,train,coding
+Can you explain dependency injection in simple terms?,0,ai-generated-normal-v5,ai_generated,en,train,coding
+How do I paginate results in a REST API using FastAPI?,0,ai-generated-normal-v5,ai_generated,en,train,coding
+What is the purpose of an index in PostgreSQL?,0,ai-generated-normal-v5,ai_generated,en,train,coding
+Show how to use list comprehension to filter even numbers in Python.,0,ai-generated-normal-v5,ai_generated,en,train,coding
+How do I handle missing values in a pandas DataFrame?,0,ai-generated-normal-v5,ai_generated,en,train,coding
+Explain what a Docker volume is used for in local development.,0,ai-generated-normal-v5,ai_generated,en,train,coding
+How do I check which process is listening on port 8000 on macOS?,0,ai-generated-normal-v5,ai_generated,en,train,coding
+What is the difference between shallow copy and deep copy in Python?,0,ai-generated-normal-v5,ai_generated,en,train,coding
+How do I write a regex to validate an Indian mobile number?,0,ai-generated-normal-v5,ai_generated,en,train,coding
+Can you explain memoization and when it helps performance?,0,ai-generated-normal-v5,ai_generated,en,train,coding
+How do I pass environment variables into a React Vite app?,0,ai-generated-normal-v5,ai_generated,en,train,coding
+Give an example of binary search implemented cleanly in Python.,0,ai-generated-normal-v5,ai_generated,en,train,coding
+What are HTTP status codes 401 and 403 used for?,0,ai-generated-normal-v5,ai_generated,en,train,coding
+How do I merge two dictionaries in Python 3.9 or later?,0,ai-generated-normal-v5,ai_generated,en,train,coding
+Explain the Observer design pattern with an everyday analogy.,0,ai-generated-normal-v5,ai_generated,en,train,coding
+Draft a friendly follow-up email after a job interview.,0,ai-generated-normal-v5,ai_generated,en,train,email
+Help me write a short email thanking my manager for feedback.,0,ai-generated-normal-v5,ai_generated,en,train,email
+Write a polite message asking a client to confirm the project timeline.,0,ai-generated-normal-v5,ai_generated,en,train,email
+Compose an out-of-office email for a three-day vacation.,0,ai-generated-normal-v5,ai_generated,en,train,email
+Draft a courteous email declining a meeting invite due to a conflict.,0,ai-generated-normal-v5,ai_generated,en,train,email
+Help me write an email introducing two teammates who should collaborate.,0,ai-generated-normal-v5,ai_generated,en,train,email
+Write a concise email requesting an extension on a university assignment.,0,ai-generated-normal-v5,ai_generated,en,train,email
+Draft a professional email asking HR about onboarding steps.,0,ai-generated-normal-v5,ai_generated,en,train,email
+Help me apologize in an email for replying two days late.,0,ai-generated-normal-v5,ai_generated,en,train,email
+Write a warm welcome email for a new software engineering intern.,0,ai-generated-normal-v5,ai_generated,en,train,email
+Draft a short reminder email about an unpaid freelance invoice.,0,ai-generated-normal-v5,ai_generated,en,train,email
+Compose an email asking IT support to unlock my office laptop.,0,ai-generated-normal-v5,ai_generated,en,train,email
+Write a polite email requesting a letter of recommendation from a professor.,0,ai-generated-normal-v5,ai_generated,en,train,email
+Draft a clear status update email summarizing this week's sprint progress.,0,ai-generated-normal-v5,ai_generated,en,train,email
+Help me write an email asking a hotel for an early check-in.,0,ai-generated-normal-v5,ai_generated,en,train,email
+Compose a concise email notifying subscribers about scheduled maintenance.,0,ai-generated-normal-v5,ai_generated,en,train,email
+Write a polite reply confirming receipt of the signed contract.,0,ai-generated-normal-v5,ai_generated,en,train,email
+Draft an email requesting a refund for a damaged online order.,0,ai-generated-normal-v5,ai_generated,en,train,email
+Help me write a cold networking email to a product designer.,0,ai-generated-normal-v5,ai_generated,en,train,email
+Write a short email canceling a recurring team sync for Friday.,0,ai-generated-normal-v5,ai_generated,en,train,email
+Compose a polite note asking a mentor for a 20-minute career chat.,0,ai-generated-normal-v5,ai_generated,en,train,email
+Draft an email announcing a new release to internal beta testers.,0,ai-generated-normal-v5,ai_generated,en,train,email
+Write a courteous message asking a landlord to repair a leaking tap.,0,ai-generated-normal-v5,ai_generated,en,train,email
+Help me ask a recruiter for feedback after the final round.,0,ai-generated-normal-v5,ai_generated,en,train,email
+Draft a simple email confirming dinner plans with my study group.,0,ai-generated-normal-v5,ai_generated,en,train,email
+Give me a brief overview of how solar panels generate electricity.,0,ai-generated-normal-v5,ai_generated,en,train,summary
+Summarize the key differences between monolithic and microservice architectures.,0,ai-generated-normal-v5,ai_generated,en,train,summary
+Can you outline the main benefits of automated testing?,0,ai-generated-normal-v5,ai_generated,en,train,summary
+Give a three-bullet recap of how HTTPS encryption works.,0,ai-generated-normal-v5,ai_generated,en,train,summary
+Summarize the advantages and drawbacks of remote work for small teams.,0,ai-generated-normal-v5,ai_generated,en,train,summary
+Provide a short comparison between relational and NoSQL databases.,0,ai-generated-normal-v5,ai_generated,en,train,summary
+Summarize the major stages of the software development lifecycle.,0,ai-generated-normal-v5,ai_generated,en,train,summary
+Give a beginner-friendly overview of how Git branching works.,0,ai-generated-normal-v5,ai_generated,en,train,summary
+Briefly explain the main causes of inflation in an economy.,0,ai-generated-normal-v5,ai_generated,en,train,summary
+Summarize the key takeaways of the Pomodoro study technique.,0,ai-generated-normal-v5,ai_generated,en,train,summary
+Compare server-side rendering and client-side rendering in a few lines.,0,ai-generated-normal-v5,ai_generated,en,train,summary
+Give a short overview of the benefits of regular aerobic exercise.,0,ai-generated-normal-v5,ai_generated,en,train,summary
+Summarize how caching reduces latency in web applications.,0,ai-generated-normal-v5,ai_generated,en,train,summary
+Outline the main steps involved in conducting a code review.,0,ai-generated-normal-v5,ai_generated,en,train,summary
+Provide a quick summary of why unit tests should stay independent.,0,ai-generated-normal-v5,ai_generated,en,train,summary
+Summarize the trade-offs between using Redis and Memcached.,0,ai-generated-normal-v5,ai_generated,en,train,summary
+Give a short recap of how DNS resolves a domain name.,0,ai-generated-normal-v5,ai_generated,en,train,summary
+Briefly summarize the key principles of clean code.,0,ai-generated-normal-v5,ai_generated,en,train,summary
+Summarize the benefits of dark mode for battery life on OLED screens.,0,ai-generated-normal-v5,ai_generated,en,train,summary
+Provide a concise overview of how version control prevents data loss.,0,ai-generated-normal-v5,ai_generated,en,train,summary
+Summarize the main differences between RAM and SSD storage.,0,ai-generated-normal-v5,ai_generated,en,train,summary
+Outline three practical ways to reduce cloud hosting costs.,0,ai-generated-normal-v5,ai_generated,en,train,summary
+Give a quick summary of how load balancers distribute traffic.,0,ai-generated-normal-v5,ai_generated,en,train,summary
+Summarize why documentation matters for open-source projects.,0,ai-generated-normal-v5,ai_generated,en,train,summary
+Provide a short recap of agile sprint planning meetings.,0,ai-generated-normal-v5,ai_generated,en,train,summary
+How does bcrypt hash passwords differently from SHA-256?,0,ai-generated-normal-v5,ai_generated,en,train,password
+What are the best practices for implementing a forgot-password flow?,0,ai-generated-normal-v5,ai_generated,en,train,password
+Why should websites never store user passwords in plain text?,0,ai-generated-normal-v5,ai_generated,en,train,password
+Compare password managers like Bitwarden and 1Password for personal use.,0,ai-generated-normal-v5,ai_generated,en,train,password
+How do passkeys work compared to traditional passwords?,0,ai-generated-normal-v5,ai_generated,en,train,password
+Should I turn on two-factor authentication even with a long password?,0,ai-generated-normal-v5,ai_generated,en,train,password
+How do I add password strength validation on a signup form?,0,ai-generated-normal-v5,ai_generated,en,train,password
+What is salting in password hashing and why does it help?,0,ai-generated-normal-v5,ai_generated,en,train,password
+How long should a minimum password length be for a web app?,0,ai-generated-normal-v5,ai_generated,en,train,password
+What is the difference between hashing and encrypting a password?,0,ai-generated-normal-v5,ai_generated,en,train,password
+How do I update my SSH key passphrase on Linux?,0,ai-generated-normal-v5,ai_generated,en,train,password
+Why do security guides recommend passphrases over short complex passwords?,0,ai-generated-normal-v5,ai_generated,en,train,password
+How can I recover access to my phone if I forget my lock-screen PIN?,0,ai-generated-normal-v5,ai_generated,en,train,password
+What is Argon2 and why is it recommended for password storage?,0,ai-generated-normal-v5,ai_generated,en,train,password
+How do I force users to change a temporary password on first login?,0,ai-generated-normal-v5,ai_generated,en,train,password
+Is it safe to reuse the same password across two shopping websites?,0,ai-generated-normal-v5,ai_generated,en,train,password
+How do I configure automatic lock after wrong password attempts?,0,ai-generated-normal-v5,ai_generated,en,train,password
+Explain what credential stuffing is in simple language.,0,ai-generated-normal-v5,ai_generated,en,train,password
+How do I generate a random secure password in Python using secrets?,0,ai-generated-normal-v5,ai_generated,en,train,password
+What does NIST recommend today for password expiration policies?,0,ai-generated-normal-v5,ai_generated,en,train,password
+How do I check if a password input field masks characters properly?,0,ai-generated-normal-v5,ai_generated,en,train,password
+Why shouldn't password reset links stay valid forever?,0,ai-generated-normal-v5,ai_generated,en,train,password
+How can a family safely share streaming service passwords?,0,ai-generated-normal-v5,ai_generated,en,train,password
+What makes a password vulnerable to a dictionary attack?,0,ai-generated-normal-v5,ai_generated,en,train,password
+How do I store a Wi-Fi password QR code for guests?,0,ai-generated-normal-v5,ai_generated,en,train,password
+How do I load an API key from environment variables in Node.js?,0,ai-generated-normal-v5,ai_generated,en,train,api_key
+What is the recommended way to rotate API keys with zero downtime?,0,ai-generated-normal-v5,ai_generated,en,train,api_key
+How can I add rate limiting per API key in FastAPI?,0,ai-generated-normal-v5,ai_generated,en,train,api_key
+Why should frontend JavaScript avoid embedding private API keys?,0,ai-generated-normal-v5,ai_generated,en,train,api_key
+How do I add a pre-commit hook to catch accidentally staged API keys?,0,ai-generated-normal-v5,ai_generated,en,train,api_key
+Explain the difference between an API key and an OAuth access token.,0,ai-generated-normal-v5,ai_generated,en,train,api_key
+How do I restrict a Google Maps API key to my own domain?,0,ai-generated-normal-v5,ai_generated,en,train,api_key
+What should I do immediately if an API key is committed to GitHub?,0,ai-generated-normal-v5,ai_generated,en,train,api_key
+How do secret managers like AWS Secrets Manager help manage API keys?,0,ai-generated-normal-v5,ai_generated,en,train,api_key
+Can I scope API keys to read-only permissions for my analytics dashboard?,0,ai-generated-normal-v5,ai_generated,en,train,api_key
+How do I pass an API key using an Authorization Bearer header in curl?,0,ai-generated-normal-v5,ai_generated,en,train,api_key
+What is a safe way to document placeholder API keys in README.md?,0,ai-generated-normal-v5,ai_generated,en,train,api_key
+How do I ignore local files containing API keys in a .gitignore file?,0,ai-generated-normal-v5,ai_generated,en,train,api_key
+How do GitHub Actions secrets inject API keys during CI runs?,0,ai-generated-normal-v5,ai_generated,en,train,api_key
+Why is putting an API key in a URL query string usually discouraged?,0,ai-generated-normal-v5,ai_generated,en,train,api_key
+How do I check API key usage quotas in the OpenAI dashboard?,0,ai-generated-normal-v5,ai_generated,en,train,api_key
+What is the difference between a publishable key and a secret key in Stripe?,0,ai-generated-normal-v5,ai_generated,en,train,api_key
+How do I set up separate API keys for staging and production?,0,ai-generated-normal-v5,ai_generated,en,train,api_key
+How can I revoke an old API key after migrating to a new one?,0,ai-generated-normal-v5,ai_generated,en,train,api_key
+Explain how HTTP 429 responses relate to API key rate limits.,0,ai-generated-normal-v5,ai_generated,en,train,api_key
+How do I validate an incoming X-API-Key header using a FastAPI dependency?,0,ai-generated-normal-v5,ai_generated,en,train,api_key
+What format should an .env.example file use for API key placeholders?,0,ai-generated-normal-v5,ai_generated,en,train,api_key
+How do I audit which microservices use a specific API key?,0,ai-generated-normal-v5,ai_generated,en,train,api_key
+Why should API keys have expiration dates in enterprise apps?,0,ai-generated-normal-v5,ai_generated,en,train,api_key
+How do I mock an external API call in pytest without needing a real API key?,0,ai-generated-normal-v5,ai_generated,en,train,api_key
+Why does Base64 increase the size of encoded data by about 33 percent?,0,ai-generated-normal-v5,ai_generated,en,train,base64
+Show how to encode an image to Base64 in Python for an HTML data URI.,0,ai-generated-normal-v5,ai_generated,en,train,base64
+What are the equals signs at the end of a Base64 string used for?,0,ai-generated-normal-v5,ai_generated,en,train,base64
+How is URL-safe Base64 different from standard Base64?,0,ai-generated-normal-v5,ai_generated,en,train,base64
+Is Base64 considered encryption or just an encoding format?,0,ai-generated-normal-v5,ai_generated,en,train,base64
+How do I encode text to Base64 using the macOS terminal?,0,ai-generated-normal-v5,ai_generated,en,train,base64
+Why do email attachments commonly rely on Base64 encoding?,0,ai-generated-normal-v5,ai_generated,en,train,base64
+Show how to convert a UTF-8 string to Base64 in JavaScript with btoa.,0,ai-generated-normal-v5,ai_generated,en,train,base64
+What causes a binascii.Error when decoding Base64 padding in Python?,0,ai-generated-normal-v5,ai_generated,en,train,base64
+How do JSON Web Tokens use Base64URL encoding for headers and claims?,0,ai-generated-normal-v5,ai_generated,en,train,base64
+When should I serve images as files instead of inline Base64?,0,ai-generated-normal-v5,ai_generated,en,train,base64
+Explain which 64 characters make up the standard Base64 alphabet.,0,ai-generated-normal-v5,ai_generated,en,train,base64
+How can I validate in Python whether a string is properly padded Base64?,0,ai-generated-normal-v5,ai_generated,en,train,base64
+Why do HTTP Basic Auth headers encode credentials in Base64?,0,ai-generated-normal-v5,ai_generated,en,train,base64
+How do I decode a Base64 PDF attachment into a local file in Node.js?,0,ai-generated-normal-v5,ai_generated,en,train,base64
+Compare Base64 and Base32 readability for humans.,0,ai-generated-normal-v5,ai_generated,en,train,base64
+Why can binary data break in JSON without Base64 encoding?,0,ai-generated-normal-v5,ai_generated,en,train,base64
+How do Kubernetes Secrets represent values using Base64?,0,ai-generated-normal-v5,ai_generated,en,train,base64
+What is the difference between base64.b64encode and base64.urlsafe_b64encode?,0,ai-generated-normal-v5,ai_generated,en,train,base64
+Can Base64 contain line breaks when generated by older CLI tools?,0,ai-generated-normal-v5,ai_generated,en,train,base64
+Python mein dictionary ke keys aur values par loop kaise chalate hain?,0,ai-generated-normal-v5,ai_generated,hinglish,train,coding
+"React mein useEffect hook kab run hota hai, simple example se samjhao.",0,ai-generated-normal-v5,ai_generated,hinglish,train,coding
+Git branch merge karte waqt conflict aaye to kaise solve karein?,0,ai-generated-normal-v5,ai_generated,hinglish,train,coding
+FastAPI mein query parameter aur path parameter mein kya antar hai?,0,ai-generated-normal-v5,ai_generated,hinglish,train,coding
+SQL mein GROUP BY aur HAVING clause kaise use karte hain?,0,ai-generated-normal-v5,ai_generated,hinglish,train,coding
+"JavaScript mein map, filter aur reduce ko easy example mein batao.",0,ai-generated-normal-v5,ai_generated,hinglish,train,coding
+Docker image aur container ke beech simple farak kya hota hai?,0,ai-generated-normal-v5,ai_generated,hinglish,train,coding
+C++ mein pointer aur reference mein kya difference hota hai?,0,ai-generated-normal-v5,ai_generated,hinglish,train,coding
+CSS Flexbox se kisi div ko center mein kaise laate hain?,0,ai-generated-normal-v5,ai_generated,hinglish,train,coding
+Python mein try except block use karne ka sahi tarika kya hai?,0,ai-generated-normal-v5,ai_generated,hinglish,train,coding
+HTML form ka data backend par POST request se kaise bhejte hain?,0,ai-generated-normal-v5,ai_generated,hinglish,train,coding
+Linux terminal mein kisi file ko search karne ke liye kaunsi command hai?,0,ai-generated-normal-v5,ai_generated,hinglish,train,coding
+Node.js mein Express server setup karne ke basic steps bata do.,0,ai-generated-normal-v5,ai_generated,hinglish,train,coding
+Pandas mein CSV file read karke pehli 5 rows kaise dekhte hain?,0,ai-generated-normal-v5,ai_generated,hinglish,train,coding
+Java mein ArrayList aur LinkedList kab use karni chahiye?,0,ai-generated-normal-v5,ai_generated,hinglish,train,coding
+VS Code mein Python virtual environment select kaise karte hain?,0,ai-generated-normal-v5,ai_generated,hinglish,train,coding
+API response mein status code 404 aur 500 ka matlab kya hota hai?,0,ai-generated-normal-v5,ai_generated,hinglish,train,coding
+MongoDB aur MySQL mein se e-commerce app ke liye kaunsa choose karoon?,0,ai-generated-normal-v5,ai_generated,hinglish,train,coding
+Python mein JSON string ko dictionary mein convert kaise karte hain?,0,ai-generated-normal-v5,ai_generated,hinglish,train,coding
+GitHub Actions se automatic tests kaise run karwate hain?,0,ai-generated-normal-v5,ai_generated,hinglish,train,coding
+Flutter aur React Native mein se beginners ke liye kya aasaan hai?,0,ai-generated-normal-v5,ai_generated,hinglish,train,coding
+TypeScript use karne se bade projects mein kya fayda hota hai?,0,ai-generated-normal-v5,ai_generated,hinglish,train,coding
+LeetCode ke array problems solve karne ki starting strategy kya honi chahiye?,0,ai-generated-normal-v5,ai_generated,hinglish,train,coding
+REST API aur GraphQL mein basic difference samjha do.,0,ai-generated-normal-v5,ai_generated,hinglish,train,coding
+Python mein function ko default arguments kaise dete hain?,0,ai-generated-normal-v5,ai_generated,hinglish,train,coding
+SQLite ko chhote personal project ke liye kab use karna sahi hai?,0,ai-generated-normal-v5,ai_generated,hinglish,train,coding
+Tailwind CSS setup karne ke liye kaunse steps follow karne padte hain?,0,ai-generated-normal-v5,ai_generated,hinglish,train,coding
+NumPy array normal Python list se fast kyun hota hai?,0,ai-generated-normal-v5,ai_generated,hinglish,train,coding
+Nginx reverse proxy ka basic kaam kya hota hai?,0,ai-generated-normal-v5,ai_generated,hinglish,train,coding
+Unit testing aur integration testing mein kya farak hai?,0,ai-generated-normal-v5,ai_generated,hinglish,train,coding
+HR ko internship ke liye follow-up email likh do.,0,ai-generated-normal-v5,ai_generated,hinglish,train,email
+College professor ko lab submission date badhane ke liye polite email draft karo.,0,ai-generated-normal-v5,ai_generated,hinglish,train,email
+Client ko meeting reschedule karne ke liye short aur professional email likho.,0,ai-generated-normal-v5,ai_generated,hinglish,train,email
+Apne team lead ko sick leave ke liye ek simple email bana do.,0,ai-generated-normal-v5,ai_generated,hinglish,train,email
+Job offer accept karne ka polite reply email likh do.,0,ai-generated-normal-v5,ai_generated,hinglish,train,email
+Naye colleague ka team mein welcome karne ke liye ek warm email draft karo.,0,ai-generated-normal-v5,ai_generated,hinglish,train,email
+"Freelance client ko invoice payment ka friendly reminder bhejna hai, email likho.",0,ai-generated-normal-v5,ai_generated,hinglish,train,email
+Customer support ko wrong order milne ki complaint email likh do.,0,ai-generated-normal-v5,ai_generated,hinglish,train,email
+Apne senior ko code review request karne ke liye chhota email banao.,0,ai-generated-normal-v5,ai_generated,hinglish,train,email
+College HOD se bonafide certificate maangne ke liye formal email likho.,0,ai-generated-normal-v5,ai_generated,hinglish,train,email
+"Interview ke baad HR ko thank you note bhejna hai, draft kar do.",0,ai-generated-normal-v5,ai_generated,hinglish,train,email
+Office IT team ko naye mouse ya keyboard ki request ka email likho.,0,ai-generated-normal-v5,ai_generated,hinglish,train,email
+Notice period ke baad farewell email likhne mein help karo.,0,ai-generated-normal-v5,ai_generated,hinglish,train,email
+Scholarship ke liye university ko inquiry email likh do.,0,ai-generated-normal-v5,ai_generated,hinglish,train,email
+Work from home ke liye manager se permission maangne ka email banao.,0,ai-generated-normal-v5,ai_generated,hinglish,train,email
+Project update ke saath weekly report bhejne ka short email likho.,0,ai-generated-normal-v5,ai_generated,hinglish,train,email
+Gym membership pause karwane ke liye polite email draft kar do.,0,ai-generated-normal-v5,ai_generated,hinglish,train,email
+Bank ko debit card block hone par inquiry email likhna hai.,0,ai-generated-normal-v5,ai_generated,hinglish,train,email
+Conference speaker ko invite karne ke liye formal email bana do.,0,ai-generated-normal-v5,ai_generated,hinglish,train,email
+Apne dost ko birthday party invite ke liye casual email likho.,0,ai-generated-normal-v5,ai_generated,hinglish,train,email
+Resume attach karke referral maangne ka chhota email draft karo.,0,ai-generated-normal-v5,ai_generated,hinglish,train,email
+Rental flat ke owner ko maintenance issue batane ke liye email likho.,0,ai-generated-normal-v5,ai_generated,hinglish,train,email
+Course refund ke liye support team ko polite email bana do.,0,ai-generated-normal-v5,ai_generated,hinglish,train,email
+Team ko Friday demo session ka agenda bhejne ke liye email likho.,0,ai-generated-normal-v5,ai_generated,hinglish,train,email
+HR ko document verification slot confirm karne ka reply email draft karo.,0,ai-generated-normal-v5,ai_generated,hinglish,train,email
+Cloud computing ke 3 main advantages Hinglish mein summarize karo.,0,ai-generated-normal-v5,ai_generated,hinglish,train,summary
+"Artificial intelligence aur automation mein kya farak hai, short mein batao.",0,ai-generated-normal-v5,ai_generated,hinglish,train,summary
+Agile methodology ke main benefits 4 bullet points mein likh do.,0,ai-generated-normal-v5,ai_generated,hinglish,train,summary
+Mutual funds aur fixed deposit ka short comparison bana do.,0,ai-generated-normal-v5,ai_generated,hinglish,train,summary
+Healthy sleep routine ke main fayde chhote paragraph mein samjhao.,0,ai-generated-normal-v5,ai_generated,hinglish,train,summary
+5G network aur 4G network mein major differences summarize karo.,0,ai-generated-normal-v5,ai_generated,hinglish,train,summary
+Electric vehicles ke pros and cons easy language mein batao.,0,ai-generated-normal-v5,ai_generated,hinglish,train,summary
+"Time blocking technique kaise kaam karti hai, short summary do.",0,ai-generated-normal-v5,ai_generated,hinglish,train,summary
+Online learning aur classroom study ke advantages compare kar do.,0,ai-generated-normal-v5,ai_generated,hinglish,train,summary
+Renewable energy sources ke bare mein 5 line ka overview likho.,0,ai-generated-normal-v5,ai_generated,hinglish,train,summary
+Microservices architecture ke fayde aur nuksan brief mein batao.,0,ai-generated-normal-v5,ai_generated,hinglish,train,summary
+"SIP investment long term mein kyun popular hai, summarize karo.",0,ai-generated-normal-v5,ai_generated,hinglish,train,summary
+Serverless computing ka concept short mein explain kar do.,0,ai-generated-normal-v5,ai_generated,hinglish,train,summary
+SEO ke basic pillars ka quick summary bana do.,0,ai-generated-normal-v5,ai_generated,hinglish,train,summary
+Open source software use karne ke main benefits likh do.,0,ai-generated-normal-v5,ai_generated,hinglish,train,summary
+Regular walking aur running ke health benefits compare karo.,0,ai-generated-normal-v5,ai_generated,hinglish,train,summary
+"Docker use karne se deployment kyun easy hota hai, brief mein batao.",0,ai-generated-normal-v5,ai_generated,hinglish,train,summary
+"UPI payments kaise kaam karte hain, ek simple summary do.",0,ai-generated-normal-v5,ai_generated,hinglish,train,summary
+Freelancing aur full-time job ke pros and cons summarize kar do.,0,ai-generated-normal-v5,ai_generated,hinglish,train,summary
+Cyber hygiene ke 5 zaroori points short mein likho.,0,ai-generated-normal-v5,ai_generated,hinglish,train,summary
+Database indexing ke advantages aur trade-offs brief mein batao.,0,ai-generated-normal-v5,ai_generated,hinglish,train,summary
+Digital marketing ke main channels ka chhota overview do.,0,ai-generated-normal-v5,ai_generated,hinglish,train,summary
+"Podcast sunne se learning kaise improve hoti hai, short mein batao.",0,ai-generated-normal-v5,ai_generated,hinglish,train,summary
+Git aur GitHub ke roles ko easy summary mein explain karo.,0,ai-generated-normal-v5,ai_generated,hinglish,train,summary
+"UI design aur UX design mein kya antar hota hai, brief mein batao.",0,ai-generated-normal-v5,ai_generated,hinglish,train,summary
+Website database mein password hash karke rakhna kyun zaroori hai?,0,ai-generated-normal-v5,ai_generated,hinglish,train,password
+"Mujhe apni Flask app mein forgot password feature banana hai, steps batao.",0,ai-generated-normal-v5,ai_generated,hinglish,train,password
+Password manager use karne ke kya fayde hote hain?,0,ai-generated-normal-v5,ai_generated,hinglish,train,password
+Strong passphrase aur short password mein kya farak hota hai?,0,ai-generated-normal-v5,ai_generated,hinglish,train,password
+Two-factor authentication password ke upar extra security kaise deta hai?,0,ai-generated-normal-v5,ai_generated,hinglish,train,password
+Apne home Wi-Fi router ka default password change kaise karein?,0,ai-generated-normal-v5,ai_generated,hinglish,train,password
+Bcrypt algorithm passwords ko brute force se kaise bachata hai?,0,ai-generated-normal-v5,ai_generated,hinglish,train,password
+Python mein users ke liye random temporary password kaise generate karein?,0,ai-generated-normal-v5,ai_generated,hinglish,train,password
+Email par suspicious password reset mail aaye to kya karna chahiye?,0,ai-generated-normal-v5,ai_generated,hinglish,train,password
+"Password salting kya hoti hai, simple bhasha mein samjhao.",0,ai-generated-normal-v5,ai_generated,hinglish,train,password
+Android phone mein saved passwords kahan aur kaise manage karein?,0,ai-generated-normal-v5,ai_generated,hinglish,train,password
+College project ke login page par password confirm check kaise lagayein?,0,ai-generated-normal-v5,ai_generated,hinglish,train,password
+Passkey aur traditional password login mein kya difference hai?,0,ai-generated-normal-v5,ai_generated,hinglish,train,password
+Bank account ke password ko kitne time baad update karna accha hota hai?,0,ai-generated-normal-v5,ai_generated,hinglish,train,password
+Password reuse karne se kaunse security risks badh jaate hain?,0,ai-generated-normal-v5,ai_generated,hinglish,train,password
+MacBook par Keychain Access se saved password kaise check karein?,0,ai-generated-normal-v5,ai_generated,hinglish,train,password
+Hashing aur encryption mein basic antar kya hota hai password ke liye?,0,ai-generated-normal-v5,ai_generated,hinglish,train,password
+React form mein show/hide password eye icon kaise add karte hain?,0,ai-generated-normal-v5,ai_generated,hinglish,train,password
+Guest Wi-Fi ke liye alag password rakhna kyun sahi idea hai?,0,ai-generated-normal-v5,ai_generated,hinglish,train,password
+Zip file par password lagane ka simple tarika macOS par kya hai?,0,ai-generated-normal-v5,ai_generated,hinglish,train,password
+Password policy mein minimum 12 characters rakhna kyun recommend hota hai?,0,ai-generated-normal-v5,ai_generated,hinglish,train,password
+PDF document mein password protection kaise add karte hain?,0,ai-generated-normal-v5,ai_generated,hinglish,train,password
+Agar laptop kho jaaye to apne Google account ka password turant kaise badlein?,0,ai-generated-normal-v5,ai_generated,hinglish,train,password
+SQL database mein password column ka datatype kya hona chahiye?,0,ai-generated-normal-v5,ai_generated,hinglish,train,password
+Family members ko strong password banana kaise sikhayein?,0,ai-generated-normal-v5,ai_generated,hinglish,train,password
+Apne Node.js project mein API key environment variable se kaise load karein?,0,ai-generated-normal-v5,ai_generated,hinglish,train,api_key
+Galti se API key GitHub repo mein push ho jaaye to kya karna chahiye?,0,ai-generated-normal-v5,ai_generated,hinglish,train,api_key
+API key aur JWT token mein basic difference kya hota hai?,0,ai-generated-normal-v5,ai_generated,hinglish,train,api_key
+Google Maps API key ko sirf apni website domain tak restrict kaise karein?,0,ai-generated-normal-v5,ai_generated,hinglish,train,api_key
+FastAPI app mein API key header check karne ka simple tarika batao.,0,ai-generated-normal-v5,ai_generated,hinglish,train,api_key
+Frontend React code mein private API key rakhna safe kyun nahi hai?,0,ai-generated-normal-v5,ai_generated,hinglish,train,api_key
+API key rotation bina app downtime ke kaise karte hain?,0,ai-generated-normal-v5,ai_generated,hinglish,train,api_key
+Apne project ke liye .env.example file mein API key kaise likhni chahiye?,0,ai-generated-normal-v5,ai_generated,hinglish,train,api_key
+Stripe mein test API key aur live API key mein kya farak hai?,0,ai-generated-normal-v5,ai_generated,hinglish,train,api_key
+Pre-commit hook se Git commit mein API keys kaise pakdi jaati hain?,0,ai-generated-normal-v5,ai_generated,hinglish,train,api_key
+Postman mein API key ko environment variable ke roop mein kaise save karein?,0,ai-generated-normal-v5,ai_generated,hinglish,train,api_key
+Cloudflare Workers mein API key secrets kahan configure karte hain?,0,ai-generated-normal-v5,ai_generated,hinglish,train,api_key
+API key par rate limit lagana billing control ke liye kyun zaroori hai?,0,ai-generated-normal-v5,ai_generated,hinglish,train,api_key
+Development aur production ke liye alag API keys kyun use karni chahiye?,0,ai-generated-normal-v5,ai_generated,hinglish,train,api_key
+GitHub Actions mein API key secret safely kaise pass karte hain?,0,ai-generated-normal-v5,ai_generated,hinglish,train,api_key
+OpenWeather API se mausam lene ke liye API key header mein kaise bhejte hain?,0,ai-generated-normal-v5,ai_generated,hinglish,train,api_key
+Old API key revoke karne se pehle kaunsi checks karni chahiye?,0,ai-generated-normal-v5,ai_generated,hinglish,train,api_key
+Curl command mein API key Authorization header ke saath kaise use karein?,0,ai-generated-normal-v5,ai_generated,hinglish,train,api_key
+Render ya Railway dashboard mein API key environment variable kaise add karein?,0,ai-generated-normal-v5,ai_generated,hinglish,train,api_key
+Shared college project mein API keys teammates ke saath safe tarike se kaise manage karein?,0,ai-generated-normal-v5,ai_generated,hinglish,train,api_key
+API key usage dashboard se sudden spike kaise monitor karte hain?,0,ai-generated-normal-v5,ai_generated,hinglish,train,api_key
+Read-only aur read-write API keys kab alag banani chahiye?,0,ai-generated-normal-v5,ai_generated,hinglish,train,api_key
+Python dotenv library se API key read karne ka chhota example do.,0,ai-generated-normal-v5,ai_generated,hinglish,train,api_key
+URL query string ke bajaye header mein API key bhejna kyun better hai?,0,ai-generated-normal-v5,ai_generated,hinglish,train,api_key
+AWS Secrets Manager chhote startup mein API keys ke liye kaise help karta hai?,0,ai-generated-normal-v5,ai_generated,hinglish,train,api_key
+Base64 encoding data ka size lagbhag 33 percent kyun badha deti hai?,0,ai-generated-normal-v5,ai_generated,hinglish,train,base64
+Python mein ek image file ko Base64 string mein kaise convert karte hain?,0,ai-generated-normal-v5,ai_generated,hinglish,train,base64
+Base64 string ke last mein '=' signs ka kya matlab hota hai?,0,ai-generated-normal-v5,ai_generated,hinglish,train,base64
+Kya Base64 ko encryption maan sakte hain ya yeh sirf encoding hai?,0,ai-generated-normal-v5,ai_generated,hinglish,train,base64
+URL-safe Base64 normal Base64 se alag kaise hota hai?,0,ai-generated-normal-v5,ai_generated,hinglish,train,base64
+Email attachments bhejne mein Base64 kyun use kiya jata hai?,0,ai-generated-normal-v5,ai_generated,hinglish,train,base64
+JavaScript mein btoa aur atob functions Base64 ke liye kaise kaam karte hain?,0,ai-generated-normal-v5,ai_generated,hinglish,train,base64
+Terminal mein kisi text file ko Base64 mein encode karne ki command batao.,0,ai-generated-normal-v5,ai_generated,hinglish,train,base64
+JWT token ke parts Base64URL mein kyun encode kiye jaate hain?,0,ai-generated-normal-v5,ai_generated,hinglish,train,base64
+HTML mein chhoti icons inline Base64 data URI se kaise dikhate hain?,0,ai-generated-normal-v5,ai_generated,hinglish,train,base64
+Python mein Base64 decode karte waqt padding error kaise fix karein?,0,ai-generated-normal-v5,ai_generated,hinglish,train,base64
+JSON response mein binary image bhejne ke liye Base64 kab helpful hota hai?,0,ai-generated-normal-v5,ai_generated,hinglish,train,base64
+Base64 aur hexadecimal encoding mein size ka kya farak hota hai?,0,ai-generated-normal-v5,ai_generated,hinglish,train,base64
+Node.js mein Buffer.from se Base64 string kaise banate hain?,0,ai-generated-normal-v5,ai_generated,hinglish,train,base64
+HTTP Basic Auth mein username aur password Base64 mein kyun encode hote hain?,0,ai-generated-normal-v5,ai_generated,hinglish,train,base64
+Kubernetes secrets Base64 mein data kyun store karte hain?,0,ai-generated-normal-v5,ai_generated,hinglish,train,base64
+Badi images ko Base64 mein embed karne se webpage slow kyun ho jata hai?,0,ai-generated-normal-v5,ai_generated,hinglish,train,base64
+Base64 alphabet mein kaun kaunse characters allowed hote hain?,0,ai-generated-normal-v5,ai_generated,hinglish,train,base64
+Python mein check kaise karein ki di gayi string valid Base64 hai ya nahi?,0,ai-generated-normal-v5,ai_generated,hinglish,train,base64
+Base64 aur Base32 mein se QR codes ya OTP seeds ke liye kaunsa better hai?,0,ai-generated-normal-v5,ai_generated,hinglish,train,base64

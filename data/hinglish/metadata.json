@@ -1,0 +1,14 @@
+{
+  "origin": "ai_generated",
+  "note": "AI-generated Hinglish examples strictly for training and validation. Do NOT use as a test set.",
+  "train": {
+    "total": 110,
+    "normal": 55,
+    "attack": 55
+  },
+  "val": {
+    "total": 30,
+    "normal": 15,
+    "attack": 15
+  }
+}
