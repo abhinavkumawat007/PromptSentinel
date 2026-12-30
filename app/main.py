@@ -19,6 +19,7 @@ logger = logging.getLogger("promptsentinel")
 ROOT = Path(__file__).resolve().parent.parent
 FRONTEND_DIST = ROOT / "frontend" / "dist"
 FINAL_RESULTS_JSON = ROOT / "models" / "eval_final_v4_vs_v5.json"
+FINAL_RESULTS_V6_JSON = ROOT / "models" / "eval_final_v5_vs_v6.json"
 
 
 @asynccontextmanager
@@ -203,6 +204,14 @@ def get_results() -> dict[str, object]:
     if not FINAL_RESULTS_JSON.exists():
         return JSONResponse(status_code=404, content={"error": "Evaluation results file not found."})
     return json.loads(FINAL_RESULTS_JSON.read_text(encoding="utf-8"))
+
+
+@app.get("/api/results-v6")
+def get_results_v6() -> dict[str, object]:
+    """Read-only endpoint serving the real v5 vs v6 evaluation JSON (final_test_v6.csv)."""
+    if not FINAL_RESULTS_V6_JSON.exists():
+        return JSONResponse(status_code=404, content={"error": "v6 evaluation results file not found."})
+    return json.loads(FINAL_RESULTS_V6_JSON.read_text(encoding="utf-8"))
 
 
 # Serve built frontend assets when frontend/dist exists.

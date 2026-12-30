@@ -31,6 +31,8 @@ models/distilbert_*/
 
 # Temporary Colab upload folder & downloaded dataset splits
 colab_upload/
+data/raw/
+data/v6/
 data/splits/*.csv
 
 # OS / editor clutter

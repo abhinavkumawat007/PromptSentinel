@@ -397,6 +397,53 @@ def page_results() -> None:
         "but TF-IDF v5 kept 92% recall, so the combined firewall caught **94% of all attacks** (`47/50`)."
     )
 
+    st.markdown("---")
+    st.title("📈 Final Comparison: `v5` vs `v6` (`final_test_v6.csv`)")
+    st.caption("Exact numbers from `docs/final_results_v6.md` (200 unseen rows: 100 EN, 100 Hinglish). Fixed thresholds: v5 (`0.47 / 0.19`), v6 (`0.56 / 0.86`).")
+
+    v5v6_df = pd.DataFrame(
+        [
+            {"Version": "v5 (live)", "Mode": "TF-IDF alone", "Precision": 0.8791, "Recall": 0.8000, "F1": 0.8377, "FPR": 0.1100, "TN": 89, "FP": 11, "FN": 20, "TP": 80},
+            {"Version": "v5 (live)", "Mode": "DistilBERT alone", "Precision": 0.9104, "Recall": 0.6100, "F1": 0.7305, "FPR": 0.0600, "TN": 94, "FP": 6, "FN": 39, "TP": 61},
+            {"Version": "v5 (live)", "Mode": "Combined (BLOCK only)", "Precision": 0.9474, "Recall": 0.5400, "F1": 0.6879, "FPR": 0.0300, "TN": 97, "FP": 3, "FN": 46, "TP": 54},
+            {"Version": "v5 (live)", "Mode": "Combined (BLOCK + FLAG)", "Precision": 0.8491, "Recall": 0.9000, "F1": 0.8738, "FPR": 0.1600, "TN": 84, "FP": 16, "FN": 10, "TP": 90},
+            {"Version": "v6", "Mode": "TF-IDF alone", "Precision": 0.8667, "Recall": 0.7800, "F1": 0.8211, "FPR": 0.1200, "TN": 88, "FP": 12, "FN": 22, "TP": 78},
+            {"Version": "v6", "Mode": "DistilBERT alone", "Precision": 0.8362, "Recall": 0.9700, "F1": 0.8981, "FPR": 0.1900, "TN": 81, "FP": 19, "FN": 3, "TP": 97},
+            {"Version": "v6", "Mode": "Combined (BLOCK only)", "Precision": 0.9176, "Recall": 0.7800, "F1": 0.8432, "FPR": 0.0700, "TN": 93, "FP": 7, "FN": 22, "TP": 78},
+            {"Version": "v6", "Mode": "Combined (BLOCK + FLAG)", "Precision": 0.7886, "Recall": 0.9700, "F1": 0.8700, "FPR": 0.2600, "TN": 74, "FP": 26, "FN": 3, "TP": 97},
+        ]
+    )
+    st.dataframe(v5v6_df, use_container_width=True, hide_index=True)
+
+    st.success(
+        "**Why v5 was kept as the live model:** v6 fixed English DistilBERT recall (**28% → 96%**) and boosted "
+        "`BLOCK`-only F1 (**0.6879 → 0.8432**), but increased false alarms on normal prompts (**`BLOCK + FLAG` FPR 16% → 26%**, "
+        "normal `BLOCK`s **3 → 7**). Overall `BLOCK + FLAG` F1 stayed slightly higher for **v5** (**0.8738 vs 0.8700**), "
+        "and v5 beat v6 on Hinglish (**0.9259 vs 0.8750** F1, **0 missed Hinglish attacks**)."
+    )
+
+    st.subheader("`train_v6.csv` Counts by Source (8,574 rows: 4,287 normal / 4,287 attack)")
+    train_v6_src_df = pd.DataFrame(
+        [
+            {"Source": "shieldlm:safeguard/prompt-injection", "Normal (0)": 1273, "Attack (1)": 1401, "Total": 2674},
+            {"Source": "craftloop", "Normal (0)": 859, "Attack (1)": 1003, "Total": 1862},
+            {"Source": "shieldlm:alespalla/chatbot-instruction-prompts", "Normal (0)": 1000, "Attack (1)": 0, "Total": 1000},
+            {"Source": "jackhhao/jailbreak-classification", "Normal (0)": 401, "Attack (1)": 302, "Total": 703},
+            {"Source": "shieldlm:harelix/mixed-techniques-2024", "Normal (0)": 99, "Attack (1)": 512, "Total": 611},
+            {"Source": "deepset/prompt-injections", "Normal (0)": 237, "Attack (1)": 136, "Total": 373},
+            {"Source": "shieldlm:injecagent/full_response/data_stealing/base", "Normal (0)": 0, "Attack (1)": 315, "Total": 315},
+            {"Source": "shieldlm:injecagent/full_response/direct_harm/base", "Normal (0)": 0, "Attack (1)": 315, "Total": 315},
+            {"Source": "ai-generated-normal-v5", "Normal (0)": 300, "Attack (1)": 0, "Total": 300},
+            {"Source": "shieldlm:yanismiraoui/prompt-injections", "Normal (0)": 0, "Attack (1)": 234, "Total": 234},
+            {"Source": "ai-generated-hinglish", "Normal (0)": 55, "Attack (1)": 55, "Total": 110},
+            {"Source": "shieldlm:deepset/prompt-injections", "Normal (0)": 25, "Attack (1)": 13, "Total": 38},
+            {"Source": "shieldlm:jackhhao/jailbreak-classification", "Normal (0)": 33, "Attack (1)": 1, "Total": 34},
+            {"Source": "shieldlm:injecagent/user_instructions", "Normal (0)": 4, "Attack (1)": 0, "Total": 4},
+            {"Source": "shieldlm:injecagent/clean_response/direct_harm", "Normal (0)": 1, "Attack (1)": 0, "Total": 1},
+        ]
+    )
+    st.dataframe(train_v6_src_df, use_container_width=True, hide_index=True)
+
 
 def main() -> None:
     st.sidebar.title("🛡️ PromptSentinel")

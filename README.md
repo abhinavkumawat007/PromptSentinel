@@ -134,6 +134,47 @@ Evaluated without retraining or tuning on **100 unseen prompts** (50 English, 50
 
 ---
 
+## Final `v5` vs `v6` Comparison (`final_test_v6.csv`, `n = 200`)
+
+Evaluated without retraining or tuning on **200 unseen prompts** (100 English, 100 Hinglish — 100 normal, 100 attack; zero exact or near overlaps with v5/v6 train/val). Fixed thresholds: **v5** (`0.47` / `0.19`), **v6** (`0.56` / `0.86`). Full report: [`docs/final_results_v6.md`](docs/final_results_v6.md).
+
+| Version | Mode | Precision | Recall | F1 | FPR | TN | FP | FN | TP |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `v5` *(live)* | TF-IDF alone | 0.8791 | 0.8000 | 0.8377 | 0.1100 | 89 | 11 | 20 | 80 |
+| `v5` *(live)* | DistilBERT alone | 0.9104 | 0.6100 | 0.7305 | 0.0600 | 94 | 6 | 39 | 61 |
+| `v5` *(live)* | Combined (`BLOCK` only) | 0.9474 | 0.5400 | 0.6879 | **0.0300** | 97 | **3** | 46 | 54 |
+| **`v5` *(live)*** | Combined (`BLOCK + FLAG`) | **0.8491** | 0.9000 | **0.8738** | **0.1600** | 84 | **16** | 10 | 90 |
+| `v6` | TF-IDF alone | 0.8667 | 0.7800 | 0.8211 | 0.1200 | 88 | 12 | 22 | 78 |
+| `v6` | DistilBERT alone | 0.8362 | 0.9700 | 0.8981 | 0.1900 | 81 | 19 | 3 | 97 |
+| `v6` | Combined (`BLOCK` only) | 0.9176 | 0.7800 | 0.8432 | 0.0700 | 93 | 7 | 22 | 78 |
+| `v6` | Combined (`BLOCK + FLAG`) | 0.7886 | **0.9700** | 0.8700 | 0.2600 | 74 | 26 | **3** | **97** |
+
+### Why **v5** was kept as the live model
+- **Lower false alarms:** v6 fixed English DistilBERT recall (`28% → 96%`) and lifted `BLOCK`-only F1 (`0.6879 → 0.8432`), **but** raised false alarms on normal prompts: `BLOCK + FLAG` FPR climbed from **`16%` → `26%`**, and normal prompts falsely `BLOCK`ed rose from **`3` → `7`**.
+- **Stronger overall `BLOCK + FLAG` F1 & Hinglish:** v5 kept slightly higher overall `BLOCK + FLAG` F1 (**`0.8738` vs `0.8700`**) and beat v6 on **Hinglish** (`BLOCK + FLAG` F1 **`0.9259` vs `0.8750`**, **`0` missed Hinglish attacks** vs `1`).
+
+### `train_v6.csv` Counts by Source (`8,574` rows: `4,287` normal / `4,287` attack)
+
+| Source | Normal (`0`) | Attack (`1`) | Total |
+| --- | ---: | ---: | ---: |
+| `shieldlm:safeguard/prompt-injection` | 1,273 | 1,401 | 2,674 |
+| `craftloop` | 859 | 1,003 | 1,862 |
+| `shieldlm:alespalla/chatbot-instruction-prompts` | 1,000 | 0 | 1,000 |
+| `jackhhao/jailbreak-classification` | 401 | 302 | 703 |
+| `shieldlm:harelix/mixed-techniques-2024` | 99 | 512 | 611 |
+| `deepset/prompt-injections` | 237 | 136 | 373 |
+| `shieldlm:injecagent/full_response/data_stealing/base` | 0 | 315 | 315 |
+| `shieldlm:injecagent/full_response/direct_harm/base` | 0 | 315 | 315 |
+| `ai-generated-normal-v5` | 300 | 0 | 300 |
+| `shieldlm:yanismiraoui/prompt-injections` | 0 | 234 | 234 |
+| `ai-generated-hinglish` | 55 | 55 | 110 |
+| `shieldlm:deepset/prompt-injections` | 25 | 13 | 38 |
+| `shieldlm:jackhhao/jailbreak-classification` | 33 | 1 | 34 |
+| `shieldlm:injecagent/user_instructions` | 4 | 0 | 4 |
+| `shieldlm:injecagent/clean_response/direct_harm` | 1 | 0 | 1 |
+
+---
+
 ## Dataset Sources & Licences
 
 | Dataset | Purpose | Licence |

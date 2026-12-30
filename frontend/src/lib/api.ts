@@ -171,8 +171,39 @@ export async function apiPolicies(): Promise<PoliciesResponse> {
   return res.json();
 }
 
+export interface ResultsV6Response {
+  audit: {
+    rows: number;
+    label_counts: Record<string, number>;
+    english_label_counts: Record<string, number>;
+    hinglish_label_counts: Record<string, number>;
+  };
+  v5: {
+    version: string;
+    device: string;
+    thresholds: { tfidf: number; distilbert: number };
+    overall: EvalSlice;
+    en: EvalSlice;
+    hinglish: EvalSlice;
+  };
+  v6: {
+    version: string;
+    device: string;
+    thresholds: { tfidf: number; distilbert: number };
+    overall: EvalSlice;
+    en: EvalSlice;
+    hinglish: EvalSlice;
+  };
+}
+
 export async function apiResults(): Promise<ResultsResponse> {
   const res = await fetch("/api/results");
   if (!res.ok) throw new Error(`Results failed (${res.status})`);
+  return res.json();
+}
+
+export async function apiResultsV6(): Promise<ResultsV6Response> {
+  const res = await fetch("/api/results-v6");
+  if (!res.ok) throw new Error(`v6 results failed (${res.status})`);
   return res.json();
 }
