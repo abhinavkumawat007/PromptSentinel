@@ -9,7 +9,7 @@ DEFAULT_DB_PATH = ROOT / "data" / "promptsentinel_logs.db"
 
 
 class ScanDatabase:
-    """Stores masked scan and output-guard records in SQLite."""
+    """Stores masked scan logs in SQLite. Never stores unmasked pending prompts."""
 
     def __init__(self, db_path: Path = DEFAULT_DB_PATH) -> None:
         self.db_path = db_path
@@ -21,7 +21,7 @@ class ScanDatabase:
         return conn
 
     def init(self) -> None:
-        """Create the scans table and add Stage 1 columns if upgrading an older DB."""
+        """Create scans table, keep older logs working, and drop legacy pending_chat_prompts."""
         with self._connect() as conn:
             conn.execute(
                 """
@@ -34,26 +34,30 @@ class ScanDatabase:
                     regex_verdict TEXT NOT NULL,
                     tfidf_score REAL NOT NULL,
                     distilbert_score REAL NOT NULL,
+                    piguard_score REAL,
+                    policy_mode TEXT NOT NULL DEFAULT 'combo_b',
                     reason TEXT NOT NULL,
                     llm_called INTEGER NOT NULL DEFAULT 0,
                     output_leak_caught INTEGER NOT NULL DEFAULT 0,
-                    output_leak_types TEXT NOT NULL DEFAULT ''
+                    output_leak_types TEXT NOT NULL DEFAULT '',
+                    item_kind TEXT NOT NULL DEFAULT 'scan'
                 )
                 """
             )
             existing_cols = {
                 row["name"] for row in conn.execute("PRAGMA table_info(scans)").fetchall()
             }
-            if "llm_called" not in existing_cols:
-                conn.execute("ALTER TABLE scans ADD COLUMN llm_called INTEGER NOT NULL DEFAULT 0")
-            if "output_leak_caught" not in existing_cols:
-                conn.execute(
-                    "ALTER TABLE scans ADD COLUMN output_leak_caught INTEGER NOT NULL DEFAULT 0"
-                )
-            if "output_leak_types" not in existing_cols:
-                conn.execute(
-                    "ALTER TABLE scans ADD COLUMN output_leak_types TEXT NOT NULL DEFAULT ''"
-                )
+            for col_name, col_def in [
+                ("llm_called", "INTEGER NOT NULL DEFAULT 0"),
+                ("output_leak_caught", "INTEGER NOT NULL DEFAULT 0"),
+                ("output_leak_types", "TEXT NOT NULL DEFAULT ''"),
+                ("item_kind", "TEXT NOT NULL DEFAULT 'scan'"),
+                ("piguard_score", "REAL"),
+                ("policy_mode", "TEXT NOT NULL DEFAULT 'v5_only'"),
+            ]:
+                if col_name not in existing_cols:
+                    conn.execute(f"ALTER TABLE scans ADD COLUMN {col_name} {col_def}")
+            conn.execute("DROP TABLE IF EXISTS pending_chat_prompts")
             conn.commit()
 
     def record_scan(
@@ -66,9 +70,12 @@ class ScanDatabase:
         tfidf_score: float,
         distilbert_score: float,
         reason: str,
+        piguard_score: float | None = None,
+        policy_mode: str = "combo_b",
         llm_called: bool = False,
         output_leak_caught: bool = False,
         output_leak_types: str = "",
+        item_kind: str = "scan",
     ) -> int:
         """Insert a single masked scan record and return its row id."""
         ts = datetime.now(timezone.utc).isoformat()
@@ -83,12 +90,15 @@ class ScanDatabase:
                     regex_verdict,
                     tfidf_score,
                     distilbert_score,
+                    piguard_score,
+                    policy_mode,
                     reason,
                     llm_called,
                     output_leak_caught,
-                    output_leak_types
+                    output_leak_types,
+                    item_kind
                 )
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     ts,
@@ -98,10 +108,13 @@ class ScanDatabase:
                     regex_verdict,
                     float(tfidf_score),
                     float(distilbert_score),
+                    None if piguard_score is None else float(piguard_score),
+                    policy_mode,
                     reason,
                     int(llm_called),
                     int(output_leak_caught),
                     output_leak_types,
+                    item_kind,
                 ),
             )
             conn.commit()
@@ -135,7 +148,9 @@ class ScanDatabase:
                 f"""
                 SELECT id, timestamp, prompt_masked, verdict,
                        regex_score, regex_verdict, tfidf_score, distilbert_score,
-                       reason, llm_called, output_leak_caught, output_leak_types
+                       piguard_score, policy_mode,
+                       reason, llm_called, output_leak_caught, output_leak_types,
+                       item_kind
                 FROM scans
                 {where_sql}
                 ORDER BY id DESC
@@ -169,6 +184,7 @@ class ScanDatabase:
                     COALESCE(AVG(regex_score), 0.0) AS avg_regex,
                     COALESCE(AVG(tfidf_score), 0.0) AS avg_tfidf,
                     COALESCE(AVG(distilbert_score), 0.0) AS avg_distilbert,
+                    COALESCE(AVG(piguard_score), 0.0) AS avg_piguard,
                     COALESCE(SUM(llm_called), 0) AS llm_called_count,
                     COALESCE(SUM(output_leak_caught), 0) AS output_leaks_caught
                 FROM scans
@@ -181,6 +197,7 @@ class ScanDatabase:
                 "regex": round(float(row["avg_regex"]), 4) if row else 0.0,
                 "tfidf": round(float(row["avg_tfidf"]), 4) if row else 0.0,
                 "distilbert": round(float(row["avg_distilbert"]), 4) if row else 0.0,
+                "piguard": round(float(row["avg_piguard"]), 4) if row else 0.0,
             },
             "llm_called_count": int(row["llm_called_count"]) if row else 0,
             "output_leaks_caught": int(row["output_leaks_caught"]) if row else 0,

@@ -15,7 +15,7 @@ export function VerdictBadge({ verdict, compact = false }: { verdict: Verdict; c
     return (
       <Badge variant="flag" className="gap-1">
         <ShieldQuestion className="h-3.5 w-3.5" />
-        {compact ? "FLAG" : "FLAG — held for review"}
+        {compact ? "Blocked (uncertain)" : "Blocked (uncertain)"}
       </Badge>
     );
   }

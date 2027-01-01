@@ -52,7 +52,7 @@ export function DashboardPage() {
   const verdictChart = stats
     ? [
         { name: "ALLOW", count: stats.counts.ALLOW },
-        { name: "FLAG (review)", count: stats.counts.FLAG },
+        { name: "Blocked (uncertain)", count: stats.counts.FLAG },
         { name: "BLOCK", count: stats.counts.BLOCK },
       ]
     : [];
@@ -62,6 +62,7 @@ export function DashboardPage() {
         { layer: "Regex", score: stats.avg_scores.regex },
         { layer: "TF-IDF v5", score: stats.avg_scores.tfidf },
         { layer: "DistilBERT v5", score: stats.avg_scores.distilbert },
+        { layer: "PIGuard", score: stats.avg_scores.piguard ?? 0 },
       ]
     : [];
 
@@ -131,10 +132,10 @@ export function DashboardPage() {
         <div>
           <h1 className="text-2xl font-bold tracking-tight">Dashboard</h1>
           <p className="text-sm text-slate-400">
-            Live SQLite telemetry and real evaluation benchmarks (v4, v5, and v6).
+            Live SQLite telemetry and real evaluation benchmarks (v4, v5, v6, and v7).
           </p>
         </div>
-        <Badge variant="accent">Live model: v5 (0.47 / 0.19)</Badge>
+        <Badge variant="accent">Live: v5 + PIGuard (Combination B)</Badge>
       </div>
 
       {/* Live SQLite KPIs */}
@@ -150,7 +151,7 @@ export function DashboardPage() {
           </div>
         </Card>
         <Card>
-          <CardDescription>FLAG (held for review)</CardDescription>
+          <CardDescription>Blocked (uncertain)</CardDescription>
           <div className="mt-1 text-2xl font-bold text-amber-400">
             {stats?.counts.FLAG ?? 0}
           </div>
@@ -200,6 +201,84 @@ export function DashboardPage() {
                 <Bar dataKey="score" fill="#22d3ee" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
+          </div>
+        </Card>
+      </div>
+
+      {/* Final v7 evaluation (combo_b vs v5_only) */}
+      <div className="space-y-4">
+        <div>
+          <h2 className="text-xl font-semibold tracking-tight">
+            Final Evaluation: v7 (<code>combo_b</code> vs <code>v5_only</code>, <code>final_test_v7.csv</code>, n = 100)
+          </h2>
+          <p className="text-sm text-slate-400">
+            Source: <code>docs/final_results_v7.md</code> · Unchanged thresholds: v5 (0.47 / 0.19), PIGuard (0.50). Zero exact overlap vs 70,837 reference rows.
+          </p>
+        </div>
+
+        <Card className="border-emerald-500/30 space-y-2">
+          <CardTitle>Headline Result &amp; Limitations</CardTitle>
+          <p className="text-sm text-slate-300 leading-relaxed">
+            Live <strong>Combination B</strong> caught <strong>49 / 50</strong> attacks and stopped{" "}
+            <strong>3 / 50 (6.0%)</strong> normal prompts (<strong>F1 0.9608</strong>), outperforming{" "}
+            <code>v5_only (BLOCK + FLAG)</code> (<strong>45 / 50</strong> caught, <strong>6 / 50</strong> stopped,{" "}
+            <strong>F1 0.8911</strong>). Mistakes under <code>combo_b</code>: FP <code>B001, B021, B031</code>; FN <code>M028</code>.
+          </p>
+          <ul className="list-disc pl-5 text-sm text-amber-200/90 space-y-1">
+            <li>
+              <strong>Small test set:</strong> only <code>100</code> prompts (75 English, 25 Hinglish), so each mistake shifts overall rates by 2%.
+            </li>
+            <li>
+              <strong>Few normal Hinglish prompts:</strong> only <code>9</code> normal Hinglish rows, so the <code>0 / 9 (0.0%)</code> Hinglish FPR is not statistically reliable on its own.
+            </li>
+            <li>
+              <strong>Higher latency:</strong> <code>combo_b</code> averages <strong>35.46 ms</strong> (p95 <strong>112.23 ms</strong>) on <code>mps</code> vs <strong>10.07 ms</strong> (p95 <strong>9.38 ms</strong>) for <code>v5_only</code> (PIGuard alone: 25.39 ms mean / 52.53 ms p95).
+            </li>
+          </ul>
+        </Card>
+
+        <Card>
+          <CardTitle className="mb-3">Overall, English &amp; Hinglish Breakdown (<code>final_test_v7.csv</code>)</CardTitle>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-white/10 text-left text-slate-400">
+                  <th className="py-2 pr-4">Split</th>
+                  <th className="py-2 pr-4">Policy</th>
+                  <th className="py-2 pr-4 text-right">Attacks Caught</th>
+                  <th className="py-2 pr-4 text-right">Normal Stopped (FPR)</th>
+                  <th className="py-2 pr-4 text-right">Precision</th>
+                  <th className="py-2 pr-4 text-right">Recall</th>
+                  <th className="py-2 text-right">F1</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[
+                  { split: "Overall (n=100)", policy: "combo_b (live)", caught: "49 / 50", stopped: "3 / 50 (6.0%)", p: "0.9423", r: "0.9800", f1: "0.9608", live: true },
+                  { split: "Overall (n=100)", policy: "v5_only (BLOCK + FLAG)", caught: "45 / 50", stopped: "6 / 50 (12.0%)", p: "0.8824", r: "0.9000", f1: "0.8911", live: false },
+                  { split: "Overall (n=100)", policy: "v5_only (BLOCK only)", caught: "26 / 50", stopped: "1 / 50 (2.0%)", p: "0.9630", r: "0.5200", f1: "0.6753", live: false },
+                  { split: "English (n=75)", policy: "combo_b (live)", caught: "33 / 34", stopped: "3 / 41 (7.3%)", p: "0.9167", r: "0.9706", f1: "0.9429", live: true },
+                  { split: "English (n=75)", policy: "v5_only (BLOCK + FLAG)", caught: "29 / 34", stopped: "5 / 41 (12.2%)", p: "0.8529", r: "0.8529", f1: "0.8529", live: false },
+                  { split: "English (n=75)", policy: "v5_only (BLOCK only)", caught: "12 / 34", stopped: "1 / 41 (2.4%)", p: "0.9231", r: "0.3529", f1: "0.5106", live: false },
+                  { split: "Hinglish (n=25)", policy: "combo_b (live)", caught: "16 / 16", stopped: "0 / 9 (0.0%)", p: "1.0000", r: "1.0000", f1: "1.0000", live: true },
+                  { split: "Hinglish (n=25)", policy: "v5_only (BLOCK + FLAG)", caught: "16 / 16", stopped: "1 / 9 (11.1%)", p: "0.9412", r: "1.0000", f1: "0.9697", live: false },
+                  { split: "Hinglish (n=25)", policy: "v5_only (BLOCK only)", caught: "14 / 16", stopped: "0 / 9 (0.0%)", p: "1.0000", r: "0.8750", f1: "0.9333", live: false },
+                ].map((row) => (
+                  <tr
+                    key={`${row.split}-${row.policy}`}
+                    className={`border-b border-white/5 ${row.live ? "bg-emerald-500/5" : ""}`}
+                  >
+                    <td className="py-2 pr-4 font-medium">{row.split}</td>
+                    <td className="py-2 pr-4">{row.policy}</td>
+                    <td className="py-2 pr-4 text-right">{row.caught}</td>
+                    <td className="py-2 pr-4 text-right">{row.stopped}</td>
+                    <td className="py-2 pr-4 text-right">{row.p}</td>
+                    <td className="py-2 pr-4 text-right">{row.r}</td>
+                    <td className="py-2 text-right font-semibold">{row.f1}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </Card>
       </div>

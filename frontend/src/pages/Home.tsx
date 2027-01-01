@@ -276,9 +276,9 @@ export function HomePage({ onNavigate }: HomeProps) {
           <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-slate-400 md:text-base">
             When Regex flags a critical attack—or both ML models agree—the
             prompt is rejected immediately with <strong className="text-red-300">BLOCK</strong>.
-            The LLM is never called. Single-model disagreements are held as{" "}
-            <strong className="text-amber-300">FLAG</strong>, and clean prompts pass as{" "}
-            <strong className="text-emerald-300">ALLOW</strong>.
+            Single-model disagreements are automatically rejected as{" "}
+            <strong className="text-amber-300">Blocked (uncertain)</strong>, and clean prompts pass as{" "}
+            <strong className="text-emerald-300">ALLOW</strong>. The LLM is only called on ALLOW.
           </p>
         </motion.div>
       </section>
@@ -419,7 +419,7 @@ export function HomePage({ onNavigate }: HomeProps) {
               {v5Overall ? v5Overall.verdict_counts.attack_1.ALLOW : 3} of 50 attacks still
               slipped through as <strong className="text-emerald-300">ALLOW</strong>, and{" "}
               {v5Overall ? v5Overall.verdict_counts.normal_0.FLAG : 5} of 50 normal prompts
-              were held as <strong className="text-amber-300">FLAG</strong>.
+              were rejected as <strong className="text-amber-300">Blocked (uncertain)</strong>.
             </li>
             <li className="rounded-lg border border-slate-800/80 bg-slate-950/40 p-4">
               <strong className="text-slate-100">Small test set:</strong>{" "}

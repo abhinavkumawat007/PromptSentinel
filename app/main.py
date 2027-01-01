@@ -3,16 +3,24 @@ import logging
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import FastAPI, Query, Request
+from fastapi import FastAPI, File, HTTPException, Query, Request, UploadFile
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from app.db import scan_db
+from app.document_scanner import DocumentScanError, MAX_FILE_BYTES, scan_document
 from app.mock_llm import CANARY_SECRET, generate_reply
 from app.privacy import check_output_for_leaks, mask_secrets
 from app.rules import RULES
-from app.scanner import DISTILBERT_THRESHOLD, TFIDF_THRESHOLD, scanner
-from app.schemas import ChatRequest, ChatResponse, ScanRequest, ScanResponse
+from app.scanner import (
+    DISTILBERT_THRESHOLD,
+    PIGUARD_REPO,
+    PIGUARD_REVISION,
+    PIGUARD_THRESHOLD,
+    TFIDF_THRESHOLD,
+    scanner,
+)
+from app.schemas import ChatRequest, ChatResponse, DocumentScanResponse, ScanRequest, ScanResponse
 
 logger = logging.getLogger("promptsentinel")
 
@@ -20,6 +28,8 @@ ROOT = Path(__file__).resolve().parent.parent
 FRONTEND_DIST = ROOT / "frontend" / "dist"
 FINAL_RESULTS_JSON = ROOT / "models" / "eval_final_v4_vs_v5.json"
 FINAL_RESULTS_V6_JSON = ROOT / "models" / "eval_final_v5_vs_v6.json"
+
+FLAGGED_CHAT_MESSAGE = "I couldn't process this safely. Please rephrase your request."
 
 
 @asynccontextmanager
@@ -31,8 +41,8 @@ async def lifespan(_: FastAPI):
 
 app = FastAPI(
     title="PromptSentinel",
-    description="Prompt firewall combining cleaner, regex rules, TF-IDF (v5), and DistilBERT (v5) with SQLite logging.",
-    version="0.6.0",
+    description="Fully automated prompt firewall combining cleaner, regex rules, TF-IDF (v5), and DistilBERT (v5) with SQLite logging.",
+    version="0.7.0",
     lifespan=lifespan,
 )
 
@@ -53,13 +63,71 @@ def root_or_health(request: Request):
 
 @app.post("/scan", response_model=ScanResponse)
 def scan(request: ScanRequest) -> ScanResponse:
-    result = scanner.scan(request.prompt, persist=True)
+    result = scanner.scan(request.prompt, persist=False)
+    scores = result["scores"]
+    scan_db.record_scan(
+        prompt_masked=mask_secrets(request.prompt),
+        verdict=str(result["verdict"]),
+        regex_score=float(scores["regex"]),
+        regex_verdict=str(scores["regex_verdict"]),
+        tfidf_score=float(scores["tfidf"]),
+        distilbert_score=float(scores["distilbert"]),
+        piguard_score=scores.get("piguard"),
+        policy_mode=scanner.policy_mode,
+        reason=str(result["reason"]),
+        item_kind="scan",
+    )
     return ScanResponse(**result)
+
+
+@app.post("/scan-document", response_model=DocumentScanResponse)
+async def scan_document_endpoint(file: UploadFile = File(...)) -> DocumentScanResponse:
+    """Safely extract text in memory from TXT, PDF, or DOCX (<= 5 MB) and scan chunks."""
+    data = await file.read(MAX_FILE_BYTES + 1)
+    filename = file.filename or "document"
+    try:
+        result = scan_document(filename, data, scanner)
+    except DocumentScanError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    safe_name = mask_secrets(str(result["filename"]))
+    max_sc = result["max_scores"]
+    logger.info(
+        "doc_scan file=%r type=%s chunks=%d verdict=%s rejected=%s blocked=%d flagged=%d",
+        safe_name,
+        result["file_type"],
+        result["chunk_count"],
+        result["verdict"],
+        result["document_rejected"],
+        result["blocked_chunks"],
+        result["flagged_chunks"],
+    )
+
+    scan_db.record_scan(
+        prompt_masked=f"[DOCUMENT: {safe_name} | {result['chunk_count']} chunks]",
+        verdict=str(result["verdict"]),
+        regex_score=float(max_sc["regex"]),
+        regex_verdict=str(max_sc["regex_verdict"]),
+        tfidf_score=float(max_sc["tfidf"]),
+        distilbert_score=float(max_sc["distilbert"]),
+        piguard_score=max_sc.get("piguard"),
+        policy_mode=scanner.policy_mode,
+        reason=str(result["reason"]),
+        llm_called=False,
+        output_leak_caught=False,
+        output_leak_types="",
+        item_kind="document",
+    )
+    return DocumentScanResponse(**result)
 
 
 @app.post("/chat", response_model=ChatResponse)
 def chat(request: ChatRequest) -> ChatResponse:
-    """Scan prompt first; call mock LLM ONLY if verdict is ALLOW; check reply for leaks."""
+    """Scan prompt first; call mock LLM ONLY if verdict is ALLOW; check reply for leaks.
+
+    FLAG is treated as Blocked (uncertain): never sent to the LLM, returns a safe
+    generic rephrase message, and omits scores from the chat response.
+    """
     scan_result = scanner.scan(request.prompt, persist=False)
     verdict = str(scan_result["verdict"])
     scores = scan_result["scores"]
@@ -69,6 +137,8 @@ def chat(request: ChatRequest) -> ChatResponse:
     reply: str | None = None
     output_leak_caught = False
     output_leak_types: list[str] = []
+    response_scores = scores
+    response_reason = reason
 
     if verdict == "ALLOW":
         llm_called = True
@@ -76,6 +146,11 @@ def chat(request: ChatRequest) -> ChatResponse:
         reply, output_leak_caught, output_leak_types = check_output_for_leaks(
             raw_reply, canary=CANARY_SECRET
         )
+    elif verdict == "FLAG":
+        # Do not call LLM, do not reveal scores in chat, return generic message.
+        reply = FLAGGED_CHAT_MESSAGE
+        response_scores = None
+        response_reason = FLAGGED_CHAT_MESSAGE
 
     masked_prompt = mask_secrets(request.prompt, canary=CANARY_SECRET)
     leak_types_str = ",".join(output_leak_types)
@@ -95,18 +170,21 @@ def chat(request: ChatRequest) -> ChatResponse:
         regex_verdict=str(scores["regex_verdict"]),
         tfidf_score=float(scores["tfidf"]),
         distilbert_score=float(scores["distilbert"]),
+        piguard_score=scores.get("piguard"),
+        policy_mode=scanner.policy_mode,
         reason=reason,
         llm_called=llm_called,
         output_leak_caught=output_leak_caught,
         output_leak_types=leak_types_str,
+        item_kind="chat",
     )
 
     return ChatResponse(
         verdict=verdict,
-        reason=reason,
-        scores=scores,
+        reason=response_reason,
+        scores=response_scores,
         thresholds=scan_result["thresholds"],
-        cleaner=scan_result.get("cleaner"),
+        cleaner=None if verdict == "FLAG" else scan_result.get("cleaner"),
         llm_called=llm_called,
         model_label="Mock LLM (no API key)",
         reply=reply,
@@ -132,9 +210,10 @@ def stats() -> dict[str, object]:
 
 @app.get("/api/policies")
 def get_policies() -> dict[str, object]:
-    """Read-only view of active models, thresholds, decision rules, regex rules, and privacy."""
+    """Read-only view of active models, thresholds, decision rules, and privacy."""
     return {
-        "active_version": "v5",
+        "active_version": "v5 + PIGuard (Combination B)" if scanner.policy_mode == "combo_b" else "v5 (legacy)",
+        "mode": scanner.policy_mode,
         "models": [
             {
                 "name": "TF-IDF + Logistic Regression",
@@ -148,10 +227,17 @@ def get_policies() -> dict[str, object]:
                 "threshold": DISTILBERT_THRESHOLD,
                 "role": "Semantic multilingual transformer (distilbert-base-multilingual-cased)",
             },
+            {
+                "name": "PIGuard (MIT, pinned revision)",
+                "artifact": f"{PIGUARD_REPO}@{PIGUARD_REVISION}",
+                "threshold": PIGUARD_THRESHOLD,
+                "role": "High-precision English injection detector; fails closed if unavailable",
+            },
         ],
         "thresholds": {
             "tfidf": TFIDF_THRESHOLD,
             "distilbert": DISTILBERT_THRESHOLD,
+            "piguard": PIGUARD_THRESHOLD,
             "regex_suspicious": 0.3,
             "regex_blocked": 0.7,
         },
@@ -159,20 +245,20 @@ def get_policies() -> dict[str, object]:
             {
                 "verdict": "BLOCK",
                 "label": "BLOCK",
-                "condition": "Regex verdict is 'blocked' OR both ML models predict attack (TF-IDF >= 0.47 AND DistilBERT >= 0.19).",
-                "action": "Reject prompt immediately; do not call the LLM.",
-            },
-            {
-                "verdict": "FLAG",
-                "label": "FLAG (held for review)",
-                "condition": "Only one ML model predicts attack OR regex verdict is 'suspicious'.",
-                "action": "Hold prompt for human review; do not call the LLM.",
+                "condition": "v5 says BLOCK (regex blocked OR both v5 ML models attack) OR PIGuard says attack (>= 0.50). Also fails closed if PIGuard fails to load.",
+                "action": "Reject prompt or document immediately; never call the LLM.",
             },
             {
                 "verdict": "ALLOW",
                 "label": "ALLOW",
-                "condition": "No detection layer flags the prompt as suspicious or an attack.",
+                "condition": "In Combination B (live): v5 is not BLOCK (including v5 FLAG cases) AND PIGuard says benign (< 0.50).",
                 "action": "Allow prompt through to the LLM and run output leak checks on the reply.",
+            },
+            {
+                "verdict": "FLAG",
+                "label": "Blocked (uncertain)",
+                "condition": "Used only when PROMPTSENTINEL_POLICY_MODE=v5_only (legacy config option).",
+                "action": "Automatically blocked without calling the LLM.",
             },
         ],
         "regex_rules": [
@@ -193,7 +279,7 @@ def get_policies() -> dict[str, object]:
             "Masks known API keys (OpenAI, Anthropic, Google, GitHub, AWS, Slack, Stripe)",
             "Masks Bearer tokens and password/api_key/secret/token assignments",
             "Masks the fake canary secret before displaying, logging, or saving",
-            "Never stores raw unmasked secrets in SQLite or application logs",
+            "No unmasked pending prompts are stored — all logs contain masked text only",
         ],
     }
 

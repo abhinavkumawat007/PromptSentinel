@@ -5,13 +5,15 @@ import { HomePage } from "@/pages/Home";
 import { PlaygroundPage } from "@/pages/Playground";
 import { DashboardPage } from "@/pages/Dashboard";
 import { AuditLogPage } from "@/pages/AuditLog";
+import { DocumentScanPage } from "@/pages/DocumentScan";
 import { PoliciesPage } from "@/pages/Policies";
 
-export type PageKey = "home" | "playground" | "dashboard" | "audit" | "policies";
+export type PageKey = "home" | "playground" | "documents" | "dashboard" | "audit" | "policies";
 
 const NAV_ITEMS: { key: PageKey; label: string }[] = [
   { key: "home", label: "Home" },
   { key: "playground", label: "Playground" },
+  { key: "documents", label: "Document Scan" },
   { key: "dashboard", label: "Dashboard" },
   { key: "audit", label: "Audit Log" },
   { key: "policies", label: "Policies" },
@@ -173,6 +175,7 @@ export default function App() {
             >
               {page === "home" && <HomePage onNavigate={navigate} />}
               {page === "playground" && <PlaygroundPage />}
+              {page === "documents" && <DocumentScanPage />}
               {page === "dashboard" && <DashboardPage />}
               {page === "audit" && <AuditLogPage />}
               {page === "policies" && <PoliciesPage />}

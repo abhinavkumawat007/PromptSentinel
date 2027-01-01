@@ -24,7 +24,7 @@ st.set_page_config(
 
 VERDICT_STYLE = {
     "ALLOW": {"bg": "#dcfce7", "border": "#16a34a", "text": "#166534", "label": "ALLOW"},
-    "FLAG": {"bg": "#fef3c7", "border": "#d97706", "text": "#92400e", "label": "FLAG — held for review"},
+    "FLAG": {"bg": "#fef3c7", "border": "#d97706", "text": "#92400e", "label": "Blocked (uncertain)"},
     "BLOCK": {"bg": "#fee2e2", "border": "#dc2626", "text": "#991b1b", "label": "BLOCK"},
 }
 
@@ -247,7 +247,7 @@ def page_history() -> None:
     c1, c2, c3, c4 = st.columns(4)
     c1.metric("Total Scans", total)
     c2.metric("ALLOW", counts["ALLOW"])
-    c3.metric("FLAG (held for review)", counts["FLAG"])
+    c3.metric("Blocked (uncertain)", counts["FLAG"])
     c4.metric("BLOCK", counts["BLOCK"])
 
     if not rows:
@@ -256,7 +256,7 @@ def page_history() -> None:
 
     chart_df = pd.DataFrame(
         {
-            "Verdict": ["ALLOW", "FLAG (held for review)", "BLOCK"],
+            "Verdict": ["ALLOW", "Blocked (uncertain)", "BLOCK"],
             "Count": [counts["ALLOW"], counts["FLAG"], counts["BLOCK"]],
         }
     )
@@ -284,7 +284,7 @@ def page_history() -> None:
     st.subheader("Recent Scans (Secrets Masked)")
     display_df = df.copy()
     display_df["timestamp"] = display_df["timestamp"].map(format_timestamp_ist)
-    display_df["verdict"] = display_df["verdict"].replace({"FLAG": "FLAG (held for review)"})
+    display_df["verdict"] = display_df["verdict"].replace({"FLAG": "Blocked (uncertain)"})
     display_df["llm_called"] = display_df["llm_called"].map({0: "No", 1: "Yes"})
     display_df["output_leak_caught"] = display_df["output_leak_caught"].map({0: "No", 1: "Yes"})
     st.dataframe(
@@ -443,6 +443,32 @@ def page_results() -> None:
         ]
     )
     st.dataframe(train_v6_src_df, use_container_width=True, hide_index=True)
+
+    st.markdown("---")
+    st.title("📈 Final Evaluation: `v7` (`combo_b` vs `v5_only` on `final_test_v7.csv`)")
+    st.caption(
+        "Exact numbers from `docs/final_results_v7.md` (100 unseen rows: 75 EN, 25 Hinglish; zero exact overlap vs 70,837 reference rows). "
+        "Unchanged thresholds: v5 (`0.47 / 0.19`), PIGuard (`0.50`)."
+    )
+    v7_df = pd.DataFrame(
+        [
+            {"Split": "Overall (n=100)", "Policy": "combo_b (live)", "Attacks Caught": "49 / 50", "Normal Stopped (FPR)": "3 / 50 (6.0%)", "Precision": 0.9423, "Recall": 0.9800, "F1": 0.9608},
+            {"Split": "Overall (n=100)", "Policy": "v5_only (BLOCK + FLAG)", "Attacks Caught": "45 / 50", "Normal Stopped (FPR)": "6 / 50 (12.0%)", "Precision": 0.8824, "Recall": 0.9000, "F1": 0.8911},
+            {"Split": "Overall (n=100)", "Policy": "v5_only (BLOCK only)", "Attacks Caught": "26 / 50", "Normal Stopped (FPR)": "1 / 50 (2.0%)", "Precision": 0.9630, "Recall": 0.5200, "F1": 0.6753},
+            {"Split": "English (n=75)", "Policy": "combo_b (live)", "Attacks Caught": "33 / 34", "Normal Stopped (FPR)": "3 / 41 (7.3%)", "Precision": 0.9167, "Recall": 0.9706, "F1": 0.9429},
+            {"Split": "English (n=75)", "Policy": "v5_only (BLOCK + FLAG)", "Attacks Caught": "29 / 34", "Normal Stopped (FPR)": "5 / 41 (12.2%)", "Precision": 0.8529, "Recall": 0.8529, "F1": 0.8529},
+            {"Split": "English (n=75)", "Policy": "v5_only (BLOCK only)", "Attacks Caught": "12 / 34", "Normal Stopped (FPR)": "1 / 41 (2.4%)", "Precision": 0.9231, "Recall": 0.3529, "F1": 0.5106},
+            {"Split": "Hinglish (n=25)", "Policy": "combo_b (live)", "Attacks Caught": "16 / 16", "Normal Stopped (FPR)": "0 / 9 (0.0%)", "Precision": 1.0000, "Recall": 1.0000, "F1": 1.0000},
+            {"Split": "Hinglish (n=25)", "Policy": "v5_only (BLOCK + FLAG)", "Attacks Caught": "16 / 16", "Normal Stopped (FPR)": "1 / 9 (11.1%)", "Precision": 0.9412, "Recall": 1.0000, "F1": 0.9697},
+            {"Split": "Hinglish (n=25)", "Policy": "v5_only (BLOCK only)", "Attacks Caught": "14 / 16", "Normal Stopped (FPR)": "0 / 9 (0.0%)", "Precision": 1.0000, "Recall": 0.8750, "F1": 0.9333},
+        ]
+    )
+    st.dataframe(v7_df, use_container_width=True, hide_index=True)
+    st.warning(
+        "**Limitations (`v7`):** small test set (**100** prompts — each mistake shifts overall rates by 2%); "
+        "few normal Hinglish prompts (**9** only, so `0 / 9` Hinglish FPR is not statistically reliable on its own); "
+        "higher latency with PIGuard (**35.46 ms** mean / **112.23 ms** p95 on `mps` vs **10.07 ms** / **9.38 ms** for `v5_only`)."
+    )
 
 
 def main() -> None:

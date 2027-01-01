@@ -10,6 +10,12 @@ class LayerScores(BaseModel):
     regex_verdict: str = Field(..., description="Regex verdict: 'safe', 'suspicious', or 'blocked'.")
     tfidf: float = Field(..., ge=0.0, le=1.0, description="TF-IDF + Logistic Regression attack probability.")
     distilbert: float = Field(..., ge=0.0, le=1.0, description="DistilBERT multilingual attack probability.")
+    piguard: float | None = Field(
+        default=None,
+        ge=0.0,
+        le=1.0,
+        description="PIGuard attack probability (None if v5_only mode or failed to load).",
+    )
 
 
 class CleanerSummary(BaseModel):
@@ -37,7 +43,10 @@ class ChatRequest(BaseModel):
 class ChatResponse(BaseModel):
     verdict: str = Field(..., description="Final input firewall decision: 'ALLOW', 'FLAG', or 'BLOCK'.")
     reason: str = Field(..., description="Simple explanation of why the input decision was made.")
-    scores: LayerScores = Field(..., description="Individual scores from each detection layer.")
+    scores: LayerScores | None = Field(
+        default=None,
+        description="Individual scores from each detection layer (omitted for FLAG in Protected Chat).",
+    )
     thresholds: dict[str, float] = Field(..., description="Fixed ML thresholds used for the decision.")
     llm_called: bool = Field(..., description="True only when verdict is 'ALLOW' and the mock LLM was called.")
     model_label: str = Field(..., description="Label identifying the LLM backend (mock LLM for Stage 1).")
@@ -51,3 +60,36 @@ class ChatResponse(BaseModel):
         description="Types of secrets caught in the LLM reply (e.g. canary, password, api_key, token).",
     )
     cleaner: CleanerSummary | None = Field(default=None, description="Summary of what the text cleaner did.")
+
+
+class DocumentChunkResult(BaseModel):
+    index: int
+    start_char: int
+    end_char: int
+    token_count: int | None = None
+    verdict: str
+    reason: str
+    scores: LayerScores
+    text: str = Field(..., description="Plain-text chunk preview with secrets masked.")
+
+
+class DocumentScanResponse(BaseModel):
+    filename: str
+    file_type: str
+    size_bytes: int
+    page_count: int | None = None
+    total_chars: int
+    chunk_size: int
+    chunk_overlap: int
+    chunk_count: int
+    flagged_chunks: int
+    blocked_chunks: int
+    verdict: str = Field(..., description="Strictest chunk verdict: 'BLOCK', 'FLAG', or 'ALLOW'.")
+    document_rejected: bool = Field(
+        default=False,
+        description="True when verdict is BLOCK or FLAG (fully automated rejection).",
+    )
+    reason: str
+    max_scores: LayerScores
+    thresholds: dict[str, float]
+    chunks: list[DocumentChunkResult]

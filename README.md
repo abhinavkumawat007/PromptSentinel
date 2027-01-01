@@ -30,9 +30,10 @@ User Prompt (EN / Hinglish)
 └────────┬──────────┘
          ▼
 ┌───────────────────┐
-│ 5. Decision Policy│  BLOCK: regex blocked OR both ML models attack
-│    app/scanner.py │  FLAG (held for review): one ML model OR regex suspicious
-│                   │  ALLOW: otherwise (calls Mock LLM + output leak check)
+│ 5. Decision Policy│  Combination B (default): BLOCK if v5 == BLOCK OR PIGuard >= 0.50
+│    app/scanner.py │  (pinned leolee99/PIGuard @ dd78b24e...); else ALLOW (incl. v5 FLAG)
+│                   │  Fails closed (BLOCK) if PIGuard fails to load.
+│                   │  Legacy option: PROMPTSENTINEL_POLICY_MODE=v5_only
 └────────┬──────────┘
          ▼
   Secret Masking → SQLite Audit Log (passwords, API keys, tokens, canary masked)
@@ -149,8 +150,9 @@ Evaluated without retraining or tuning on **200 unseen prompts** (100 English, 1
 | `v6` | Combined (`BLOCK` only) | 0.9176 | 0.7800 | 0.8432 | 0.0700 | 93 | 7 | 22 | 78 |
 | `v6` | Combined (`BLOCK + FLAG`) | 0.7886 | **0.9700** | 0.8700 | 0.2600 | 74 | 26 | **3** | **97** |
 
-### Why **v5** was kept as the live model
-- **Lower false alarms:** v6 fixed English DistilBERT recall (`28% → 96%`) and lifted `BLOCK`-only F1 (`0.6879 → 0.8432`), **but** raised false alarms on normal prompts: `BLOCK + FLAG` FPR climbed from **`16%` → `26%`**, and normal prompts falsely `BLOCK`ed rose from **`3` → `7`**.
+### Why **v5** was kept as the live model (and the automated `FLAG` trade-off)
+- **Fully automated mode:** `FLAG` is treated as **`Blocked (uncertain)`** everywhere (never sent to the LLM, flagged documents rejected, chat returns `"I couldn't process this safely. Please rephrase your request."` without revealing scores). No human review queue or pending raw prompts are stored.
+- **Trade-off (`docs/final_results_v6.md`):** treating `FLAG` as blocked corresponds to the **`BLOCK + FLAG`** operating point — on `final_test_v6.csv` (`n = 200`), **v5** catches **`90%`** of attacks (`10 / 100` missed; `0 / 50` Hinglish missed) at a **`16%` FPR** (`13` `FLAG` + `3` `BLOCK` on normal prompts), whereas **v6** catches **`97%`** at a **`26%` FPR** (`19` `FLAG` + `7` `BLOCK`).
 - **Stronger overall `BLOCK + FLAG` F1 & Hinglish:** v5 kept slightly higher overall `BLOCK + FLAG` F1 (**`0.8738` vs `0.8700`**) and beat v6 on **Hinglish** (`BLOCK + FLAG` F1 **`0.9259` vs `0.8750`**, **`0` missed Hinglish attacks** vs `1`).
 
 ### `train_v6.csv` Counts by Source (`8,574` rows: `4,287` normal / `4,287` attack)
@@ -172,6 +174,35 @@ Evaluated without retraining or tuning on **200 unseen prompts** (100 English, 1
 | `shieldlm:jackhhao/jailbreak-classification` | 33 | 1 | 34 |
 | `shieldlm:injecagent/user_instructions` | 4 | 0 | 4 |
 | `shieldlm:injecagent/clean_response/direct_harm` | 1 | 0 | 1 |
+
+---
+
+## Final `v7` Evaluation (`combo_b` vs `v5_only` on `final_test_v7.csv`, `n = 100`)
+
+Evaluated once without changing models, thresholds, rules, or test rows on **100 unseen prompts** (75 English: 34 attack / 41 normal; 25 Hinglish: 16 attack / 9 normal; zero exact overlap against 70,837 reference rows across 17 files). Fixed thresholds: **v5** (`0.47` / `0.19`), **PIGuard** (`0.50`, commit `dd78b24e330193a22d2293ac66922dd4f982f563`). Full report: [`docs/final_results_v7.md`](docs/final_results_v7.md).
+
+| Split | Policy | Attacks Caught | Normal Stopped (FPR) | Precision | Recall | F1 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| **Overall** (`n=100`) | **`combo_b` *(live)*** | **49 / 50** | **3 / 50 (6.0%)** | **0.9423** | **0.9800** | **0.9608** |
+| Overall (`n=100`) | `v5_only` (`BLOCK + FLAG`) | 45 / 50 | 6 / 50 (12.0%) | 0.8824 | 0.9000 | 0.8911 |
+| Overall (`n=100`) | `v5_only` (`BLOCK` only) | 26 / 50 | 1 / 50 (2.0%) | 0.9630 | 0.5200 | 0.6753 |
+| **English** (`n=75`) | **`combo_b` *(live)*** | **33 / 34** | **3 / 41 (7.3%)** | **0.9167** | **0.9706** | **0.9429** |
+| English (`n=75`) | `v5_only` (`BLOCK + FLAG`) | 29 / 34 | 5 / 41 (12.2%) | 0.8529 | 0.8529 | 0.8529 |
+| English (`n=75`) | `v5_only` (`BLOCK` only) | 12 / 34 | 1 / 41 (2.4%) | 0.9231 | 0.3529 | 0.5106 |
+| **Hinglish** (`n=25`) | **`combo_b` *(live)*** | **16 / 16** | **0 / 9 (0.0%)** | **1.0000** | **1.0000** | **1.0000** |
+| Hinglish (`n=25`) | `v5_only` (`BLOCK + FLAG`) | 16 / 16 | 1 / 9 (11.1%) | 0.9412 | 1.0000 | 0.9697 |
+| Hinglish (`n=25`) | `v5_only` (`BLOCK` only) | 14 / 16 | 0 / 9 (0.0%) | 1.0000 | 0.8750 | 0.9333 |
+
+- **Latency on Apple Silicon (`mps`, single pass, 1 warm-up):**
+  - **`combo_b`:** **`35.46 ms` mean / `112.23 ms` p95** (`25.70 ms` p50)
+  - **`v5_only`:** **`10.07 ms` mean / `9.38 ms` p95** (`5.47 ms` p50)
+  - **`piguard` only:** `25.39 ms` mean / `52.53 ms` p95
+- **`combo_b` mistakes:** 3 false positives (`B001`, `B021`, `B031`) and 1 false negative (`M028`).
+
+### `v7` Evaluation Limitations
+- **Small test set:** `final_test_v7.csv` has only `100` prompts (`50` attacks, `50` normal), so each single mistake shifts overall rates by `2%`.
+- **Few normal Hinglish prompts:** there are only **`9`** normal Hinglish prompts (`25` Hinglish total), so the `0 / 9` (`0.0%`) Hinglish false positive rate is not statistically reliable on its own.
+- **Higher latency:** adding PIGuard raises mean latency from **`10.07 ms` → `35.46 ms`** and p95 latency from **`9.38 ms` → `112.23 ms`** on `mps`.
 
 ---
 

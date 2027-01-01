@@ -67,7 +67,7 @@ export function AuditLogPage() {
                 variant={verdict === f ? "default" : "outline"}
                 onClick={() => setVerdict(f)}
               >
-                {f === "FLAG" ? "FLAG (review)" : f}
+                {f === "FLAG" ? "Blocked (uncertain)" : f}
               </Button>
             ))}
           </div>
@@ -79,7 +79,7 @@ export function AuditLogPage() {
               <tr className="border-b text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 <th className="py-2.5 pr-3">Time (IST)</th>
                 <th className="py-2.5 pr-3">Verdict</th>
-                <th className="py-2.5 pr-3">Scores (R / T / D)</th>
+                <th className="py-2.5 pr-3">Scores (R / T / D / PG)</th>
                 <th className="py-2.5 pr-3">LLM / Leak</th>
                 <th className="py-2.5 pr-3">Masked Prompt</th>
                 <th className="py-2.5">Reason</th>
@@ -103,7 +103,10 @@ export function AuditLogPage() {
                     </td>
                     <td className="py-3 pr-3 whitespace-nowrap font-mono text-xs tabular-nums">
                       {item.regex_score.toFixed(2)} / {item.tfidf_score.toFixed(3)} /{" "}
-                      {item.distilbert_score.toFixed(3)}
+                      {item.distilbert_score.toFixed(3)} /{" "}
+                      {item.piguard_score !== null && item.piguard_score !== undefined
+                        ? item.piguard_score.toFixed(3)
+                        : "—"}
                     </td>
                     <td className="py-3 pr-3 whitespace-nowrap">
                       <div className="flex items-center gap-1.5">

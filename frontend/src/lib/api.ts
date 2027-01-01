@@ -5,6 +5,7 @@ export interface LayerScores {
   regex_verdict: "safe" | "suspicious" | "blocked";
   tfidf: number;
   distilbert: number;
+  piguard?: number | null;
 }
 
 export interface CleanerSummary {
@@ -15,16 +16,19 @@ export interface CleanerSummary {
 
 export interface ScanResponse {
   verdict: Verdict;
+  document_rejected?: boolean;
   reason: string;
   scores: LayerScores;
   thresholds: {
     tfidf: number;
     distilbert: number;
+    piguard?: number;
   };
   cleaner?: CleanerSummary | null;
 }
 
-export interface ChatResponse extends ScanResponse {
+export interface ChatResponse extends Omit<ScanResponse, "scores"> {
+  scores: LayerScores | null;
   llm_called: boolean;
   model_label: string;
   reply: string | null;
@@ -41,6 +45,8 @@ export interface HistoryItem {
   regex_verdict: string;
   tfidf_score: number;
   distilbert_score: number;
+  piguard_score?: number | null;
+  policy_mode?: string;
   reason: string;
   llm_called: number;
   output_leak_caught: number;
@@ -54,6 +60,7 @@ export interface StatsResponse {
     regex: number;
     tfidf: number;
     distilbert: number;
+    piguard?: number;
   };
   llm_called_count: number;
   output_leaks_caught: number;
@@ -199,6 +206,57 @@ export interface ResultsV6Response {
 export async function apiResults(): Promise<ResultsResponse> {
   const res = await fetch("/api/results");
   if (!res.ok) throw new Error(`Results failed (${res.status})`);
+  return res.json();
+}
+
+export interface DocumentChunkResult {
+  index: number;
+  start_char: number;
+  end_char: number;
+  token_count?: number | null;
+  verdict: Verdict;
+  document_rejected?: boolean;
+  reason: string;
+  scores: LayerScores;
+  text: string;
+}
+
+export interface DocumentScanResponse {
+  filename: string;
+  file_type: string;
+  size_bytes: number;
+  page_count: number | null;
+  total_chars: number;
+  chunk_size: number;
+  chunk_overlap: number;
+  chunk_count: number;
+  flagged_chunks: number;
+  blocked_chunks: number;
+  verdict: Verdict;
+  document_rejected?: boolean;
+  reason: string;
+  max_scores: LayerScores;
+  thresholds: { tfidf: number; distilbert: number; piguard?: number };
+  chunks: DocumentChunkResult[];
+}
+
+export async function apiScanDocument(file: File): Promise<DocumentScanResponse> {
+  const form = new FormData();
+  form.append("file", file);
+  const res = await fetch("/scan-document", {
+    method: "POST",
+    body: form,
+  });
+  if (!res.ok) {
+    let message = `Document scan failed (${res.status})`;
+    try {
+      const err = await res.json();
+      if (err?.detail) message = String(err.detail);
+    } catch {
+      // keep fallback message
+    }
+    throw new Error(message);
+  }
   return res.json();
 }
 
