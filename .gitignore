@@ -41,3 +41,4 @@ data/splits/*.csv
 .idea/
 data/hinglish/final_test_v6.csv
 data/hinglish/final_test_v7.csv
+models/*benchmark.json
